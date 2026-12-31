@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pensar Fluvial · Honrar a História. Construir o Futuro.</title>
-<meta name="claude:search" content="Site do movimento Pensar Fluvial, de sócios, atletas e famílias, sobre o futuro de um clube aquático histórico do Porto. Mostra o tema em discussão em cada quinzena, um roteiro de janeiro a março, publicações com filtros, pergunta da quinzena, fundadores com CV, lista de quem se juntou, questionário, adesão, partilha e perguntas frequentes. Visual verde-escuro com ondas, tipo site de movimento cívico.">
 <meta name="description" content="Pensar Fluvial: um movimento de sócios, atletas e famílias para pensar o Clube Fluvial Portuense de 2030. Honrar a História. Construir o Futuro.">
+<link rel="canonical" href="https://pensarfluvial.pt/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:url" content="https://pensarfluvial.pt/">
+<meta property="og:title" content="Pensar Fluvial">
+<meta property="og:description" content="Honrar a História. Construir o Futuro. Um movimento de sócios, atletas e famílias para pensar o clube da próxima década.">
+<meta property="og:image" content="https://pensarfluvial.pt/partilha.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
     --verde:#1A8363; --verde-escuro:#0E4D3A; --verde-noite:#0A3A2C;
@@ -332,10 +342,10 @@
     <div id="p-ader" role="tabpanel" aria-labelledby="tab-ader" hidden>
       <div class="ader-topo">
         <div class="contagem" aria-live="polite"><b id="ader-n">0</b><span id="ader-n-t">pessoas juntaram-se ao movimento</span></div>
-        <label class="procura"><span class="skip">Procurar por nome ou número de sócio</span><input type="search" id="ader-q" placeholder="Procurar por nome ou n.º de sócio"></label>
+        <label class="procura"><span class="skip">Procurar por nome</span><input type="search" id="ader-q" placeholder="Procurar por nome"></label>
       </div>
       <div id="ader-lista"></div>
-      <p class="nota-priv">Quem se junta ao movimento aparece nesta lista com o nome e o número de sócio. Para sair da lista, basta pedir através do formulário.</p>
+      <p class="nota-priv">Só aparece nesta lista quem o autorizou, e apenas com o nome. Para sair da lista, basta escrever-nos.</p>
     </div>
   </div>
   <dialog class="cv" id="cv" aria-labelledby="cv-nome">
@@ -770,7 +780,8 @@
           <div><label class="t" for="q-nome">Nome <span class="op">(opcional)</span></label><input type="text" id="q-nome" name="nome" autocomplete="name"></div>
           <div><label class="t" for="q-email">E-mail <span class="op">(opcional)</span></label><input type="email" id="q-email" name="email" autocomplete="email"></div>
         </div>
-        <label class="consent"><input type="checkbox" id="q-consent" name="consent"> Aceito que as minhas respostas sejam usadas apenas pelo movimento Pensar Fluvial para preparar a reflexão sobre o clube.</label>
+        <label class="consent"><input type="checkbox" id="q-consent" name="consent"> <span>Aceito que as minhas respostas sejam usadas apenas pelo movimento Pensar Fluvial para preparar a reflexão sobre o clube, de acordo com a <a href="privacidade.html">política de privacidade</a>.</span></label>
+        <p class="nota-priv">Se tem menos de 18 anos, responda sem indicar nome nem e-mail.</p>
         <button class="btn btn-verde" type="submit">Enviar respostas</button>
         <div class="msg" role="status" aria-live="polite"></div>
       </form>
@@ -809,7 +820,9 @@
           <textarea id="a-msg" name="mensagem" maxlength="500" placeholder="Em que tema gostaria de ajudar, ou a história que quer partilhar"></textarea>
           <div class="cont" data-for="a-msg">0 / 500</div>
         </div>
-        <label class="consent"><input type="checkbox" id="a-consent" name="consent"> Aceito que o meu nome e número de sócio apareçam na lista «Quem se juntou» e que o movimento Pensar Fluvial use estes dados apenas para me contactar sobre o movimento. Posso pedir a qualquer momento que sejam apagados.</label>
+        <label class="consent"><input type="checkbox" id="a-idade" name="idade"> <span>Tenho 18 anos ou mais. Os atletas mais novos participam através dos pais.</span></label>
+        <label class="consent"><input type="checkbox" id="a-consent" name="consent"> <span>Aceito que o movimento Pensar Fluvial use estes dados apenas para me contactar sobre o movimento, de acordo com a <a href="privacidade.html">política de privacidade</a>. Posso pedir a qualquer momento que sejam apagados.</span></label>
+        <label class="consent"><input type="checkbox" id="a-publicar" name="publicar"> <span><b>Opcional:</b> aceito que o meu nome apareça na lista pública «Quem se juntou».</span></label>
         <button class="btn btn-verde" type="submit">Juntar-me ao movimento</button>
         <div class="msg" role="status" aria-live="polite"></div>
       </form>
@@ -888,7 +901,7 @@
     </div>
     <div class="rodape-fim">
       <span>Movimento independente de sócios. Este não é o site oficial do Clube Fluvial Portuense.</span>
-      <span>Os dados recolhidos são usados apenas pelo movimento.</span>
+      <span><a href="privacidade.html" style="color:inherit">Política de privacidade</a></span>
     </div>
   </div>
 </footer>
@@ -898,9 +911,10 @@
 {
   // CONFIGURAÇÃO
   // email: endereço do movimento (recebe respostas por e-mail e aparece no rodapé).
-  // endpoint: endereço de um serviço de formulários (ex.: Formspree ou Power Automate) que aceite JSON por POST.
-  //           Quando o site estiver no domínio do movimento, as respostas seguem diretamente, sem abrir o e-mail.
-  const CONFIG = { email: "info@pensarfluvial.pt", endpoint: "", url: "" };
+  // supabase: endereço do projeto e chave pública ("sb_publishable_..."), que só permite enviar respostas, nunca lê-las.
+  //           NUNCA colocar aqui uma chave secreta ("sb_secret_..." ou "service_role"). Vazio = abre o e-mail com o texto preenchido.
+  const CONFIG = { email: "info@pensarfluvial.pt", url: "https://pensarfluvial.pt/",
+    supabase: { url: "https://aypqrtcbhozqjlojuicv.supabase.co", chave: "sb_publishable_SbIeiDgvsLXHqnvdIioJlw_xR2DIotm" } };
 
   // FUNDADORES: sete pessoas. Preencha cada entrada; as que tiverem nome vazio aparecem como «a apresentar em breve».
   // foto: caminho da imagem (ex.: "fotos/nome.jpg") ou vazio para mostrar as iniciais.
@@ -916,10 +930,10 @@
     { nome: "" }, { nome: "" }, { nome: "" }, { nome: "" }, { nome: "" }, { nome: "" },
   ];
 
-  // ADERENTES: só quem autorizou a publicação. [nome, número de sócio] (número vazio se não for sócio).
-  // Os fundadores com número de sócio entram aqui também, marcados como fundadores.
+  // ADERENTES: só quem autorizou a publicação do nome. Não guardar aqui números de sócio nem contactos.
+  // Os fundadores entram aqui também e ficam marcados como fundadores.
   const ADERENTES = [
-    ["José Cabral Vaz", "7599"],
+    "José Cabral Vaz",
   ];
 
   const HOJE = (() => { const d = window.__HOJE ? new Date(window.__HOJE + 'T12:00:00') : new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
@@ -1102,7 +1116,7 @@
   // Quem somos: aderentes
   {
     const fundNomes = new Set(FUNDADORES.filter(f => f.nome).map(f => f.nome.toLowerCase()));
-    const lista = [...ADERENTES].map(([n, s]) => ({ n: String(n).trim(), s: String(s || '').trim() })).filter(x => x.n)
+    const lista = [...ADERENTES].map(n => ({ n: String(n).trim() })).filter(x => x.n)
       .sort((a, b) => (fundNomes.has(b.n.toLowerCase()) - fundNomes.has(a.n.toLowerCase())) || a.n.localeCompare(b.n, 'pt'));
     const el = document.getElementById('ader-lista'), q = document.getElementById('ader-q');
     const nEl = document.getElementById('ader-n'), nT = document.getElementById('ader-n-t');
@@ -1112,8 +1126,8 @@
     function desenhar(){
       if (!lista.length) { el.innerHTML = '<div class="ader-vazio">A lista abre com as primeiras adesões.<br><a class="btn btn-verde" href="#participar" data-modo="aderir">Juntar-me ao movimento</a></div>'; q.disabled = true; return; }
       const t = norm(q.value.trim());
-      const vis = lista.filter(x => !t || norm(x.n).includes(t) || x.s.includes(t));
-      el.innerHTML = vis.length ? `<table class="tab-ader"><thead><tr><th>Nome</th><th class="n">N.º de sócio</th></tr></thead><tbody>${vis.map(x => `<tr${fundNomes.has(x.n.toLowerCase()) ? ' class="fundador"' : ''}><td>${esc(x.n)}</td><td class="n">${esc(x.s || '—')}</td></tr>`).join('')}</tbody></table>` : '<p class="ader-vazio">Ninguém com esse nome ou número.</p>';
+      const vis = lista.filter(x => !t || norm(x.n).includes(t));
+      el.innerHTML = vis.length ? `<table class="tab-ader"><thead><tr><th>Nome</th></tr></thead><tbody>${vis.map(x => `<tr${fundNomes.has(x.n.toLowerCase()) ? ' class="fundador"' : ''}><td>${esc(x.n)}</td></tr>`).join('')}</tbody></table>` : '<p class="ader-vazio">Ninguém com esse nome.</p>';
     }
     q.addEventListener('input', desenhar); desenhar();
   }
@@ -1206,9 +1220,10 @@
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   async function enviar(form, tipo, dados, corpo, msgOk){
     const msg = form.querySelector('.msg');
-    if (CONFIG.endpoint) {
+    if (CONFIG.supabase.url && CONFIG.supabase.chave) {
       try {
-        const r = await fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ tipo, ...dados, enviado: new Date().toISOString() }) });
+        const r = await fetch(CONFIG.supabase.url + '/rest/v1/' + (tipo === 'adesão' ? 'adesoes' : 'respostas'), { method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: CONFIG.supabase.chave, Prefer: 'return=minimal' }, body: JSON.stringify(dados) });
         if (!r.ok) throw new Error(r.status);
         msg.className = 'msg ok'; msg.textContent = msgOk; form.reset(); setTema(atual.id);
         form.querySelectorAll('.cont').forEach(c => { c.textContent = '0 / 500'; });
@@ -1245,18 +1260,18 @@
     if (!no) err.push('indique o nome');
     if (!emailOk(em)) err.push('indique um e-mail válido');
     if (!fd.getAll('ajuda').length) err.push('escolha como gostaria de ajudar');
+    if (!fd.get('idade')) err.push('confirme que tem 18 anos ou mais');
     if (!fd.get('consent')) err.push('aceite a utilização dos dados');
     if (err.length) { msg.className = 'msg erro'; msg.textContent = 'Falta pouco: ' + err.join('; ') + '.'; return; }
     const so = (fd.get('socio') || '').trim();
-    const dados = { nome: no, email: em, socio: so, perfil: fd.getAll('perfil'), ajuda: fd.getAll('ajuda'), mensagem: (fd.get('mensagem') || '').trim() };
+    const dados = { nome: no, email: em, socio: so, perfil: fd.getAll('perfil'), ajuda: fd.getAll('ajuda'), publicar_nome: !!fd.get('publicar'), mensagem: (fd.get('mensagem') || '').trim() };
     enviar(f, 'adesão', dados, [
       'Nome: ' + no, 'E-mail: ' + em, 'N.º de sócio: ' + (so || '-'), 'Ligação: ' + (dados.perfil.join(', ') || 'não indicada'),
-      'Como ajudar: ' + dados.ajuda.join('; '), '', 'Mensagem:', dados.mensagem || '-'
+      'Como ajudar: ' + dados.ajuda.join('; '), 'Publicar o nome na lista: ' + (dados.publicar_nome ? 'sim' : 'não'), '', 'Mensagem:', dados.mensagem || '-'
     ].join('\n'), 'Obrigado por se juntar ao Pensar Fluvial. Entraremos em contacto em breve.');
   });
 }
 
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

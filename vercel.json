@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "manter-supabase-ativo": { "schedule": "0 */6 * * *", "path": "/api/ativo", "requestMethod": "GET" }
+  }
+}
