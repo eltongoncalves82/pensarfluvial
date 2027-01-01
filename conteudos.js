@@ -4,23 +4,43 @@
 // Os restantes textos (manifesto, princípios, perguntas frequentes) estão no index.html.
 
 // FUNDADORES: sete pessoas. Preencha cada entrada; as que tiverem nome vazio aparecem como «a apresentar em breve».
-// foto: caminho da imagem (ex.: "fotos/nome.jpg") ou vazio para mostrar as iniciais.
+// foto: caminho da imagem (ex.: "fotos/nome.jpg") ou vazio para mostrar as iniciais. Sem percurso, aparece «Percurso a apresentar em breve».
 // profissional: texto curto e/ou link (https://...). desportivo: lista de [modalidade, texto].
 const FUNDADORES = [
-  { nome: "José Cabral Vaz", papel: "Fundador do Pensar Fluvial", foto: "fotos/jose-cabral-vaz.jpg",
+  { nome: "José Cabral Vaz", papel: "Fundador do Pensar Fluvial", foto: "fotos/jose.webp",
     profissional: { texto: "Percurso profissional completo no LinkedIn.", link: "https://linkedin.com/josecabralvaz" },
     desportivo: [
       ["Natação", "Nadador do Fluvial desde 1972 e campeão nacional em vários escalões etários."],
       ["Polo aquático", "Fez parte do grupo que criou a secção de polo aquático do Fluvial e, enquanto jogou, representou sempre a seleção nacional."],
       ["Masters", "Desde 2014, campeão e recordista nacional em diferentes provas nas várias épocas."],
     ] },
-  { nome: "" }, { nome: "" }, { nome: "" }, { nome: "" }, { nome: "" }, { nome: "" },
+  { nome: "Pedro Santana", foto: "fotos/pedro-santana.webp",
+    profissional: { texto: "Bancário desde 1990. De 1990 a 2003 no BCP e de 2003 a 2026 no BST." },
+    desportivo: [
+      ["Natação", "Ingressou no Clube Fluvial Portuense em 1975, na natação. Campeão nacional e seleção da AENP."],
+      ["Polo aquático", "Em 1984, fundador da equipa de polo aquático. Seleção da AENP e estágio da seleção nacional."],
+      ["Masters", "Master desde 2010. Campeão nacional."],
+    ] },
+  { nome: "António Portela" },
+  { nome: "Teresa Brandão", nomeCompleto: "Maria Teresa Brandão", papel: "Fundadora do Pensar Fluvial", foto: "fotos/teresa-brandao.webp",
+    profissional: { texto: "Percurso profissional completo no LinkedIn.", link: "https://www.linkedin.com/in/maria-teresa-brandão-5063232/" },
+    desportivo: [
+      ["Polo aquático", "Pioneira do polo aquático feminino em Portugal."],
+      ["Masters", "Desde 2008, campeã e recordista nacional em várias provas, em várias épocas."],
+    ] },
+  { nome: "Miguel Pires" },
+  { nome: "" }, { nome: "" },
 ];
 
-// ADERENTES: só quem autorizou a publicação do nome. Não guardar aqui números de sócio nem contactos.
+// ADERENTES: só quem marcou a caixa de autorização no formulário. Escreva ["Nome", "1234"] (nome e número de sócio)
+// ou só "Nome" para quem autorizou apenas o nome. Não guardar aqui contactos nem outros dados.
 // Os fundadores entram aqui também e ficam marcados como fundadores.
 const ADERENTES = [
   "José Cabral Vaz",
+  "Pedro Santana",
+  "António Portela",
+  "Teresa Brandão",
+  "Miguel Pires",
 ];
 
 // TEMAS: a abreviatura da esquerda é usada no roteiro e nas publicações. Mude só o nome da direita.
@@ -42,7 +62,7 @@ const PUBLICACOES = [
   ['2027-01-04', 'Porque nasce o Pensar Fluvial?', 'Respeito pelo legado, preparar a próxima década, abertura aos sócios.', 'mov'],
   ['2027-01-07', 'Que Fluvial queremos em 2030?', 'As perguntas que nos trazem até aqui, e o questionário para todos.', 'mov'],
   ['2027-01-11', 'A força do Fluvial está nas pessoas', 'Atletas, famílias, treinadores, voluntários e sócios.', 'com'],
-  ['2027-01-14', 'Convite: sessão pública «Pensar Fluvial 2030»', 'Temas, não cargos. Uma conversa aberta a todos.', 'mov'],
+  ['2027-01-14', 'Convite: sessão pública «Pensar Fluvial 2030»', 'Uma conversa aberta a todos. Primeiro ouvimos os sócios. O que fizermos a seguir nasce daí.', 'mov'],
   ['2027-01-18', 'O que faz um grande clube?', 'O que aprendemos com clubes de referência.', 'gov'],
   ['2027-01-21', 'Transparência e participação', 'Contas à vista, sempre nas mesmas datas.', 'gov'],
   ['2027-01-25', 'Um provedor para sócios e famílias', 'Ouvidos e com resposta, em prazos conhecidos.', 'gov'],

@@ -47,6 +47,8 @@
     document.getElementById('agora-cal').href = calLink(atual);
   }
 
+  // Um tema só aceita respostas depois de começar (o primeiro está aberto desde já)
+  const aberto = q => HOJE >= q.a || q === QZ[0];
   // Roteiro
   {
     const rot = document.getElementById('rot');
@@ -55,14 +57,11 @@
       const st = feita ? 'Concluída' : ag ? 'A decorrer' : 'Próxima';
       return `<li class="q${ag ? ' atual' : ''}${feita ? ' feita' : ''}">
         <div class="topo"><span class="data">${curta(q.a)} – ${curta(q.b)}</span><span class="st">${st}</span></div>
-        <h3>${i + 1}. ${esc(q.titulo)}</h3><p>${esc(q.resumo)}</p>
+        <h3>${esc(q.titulo)}</h3><p>${esc(q.resumo)}</p>
         <p class="pq">${esc(q.perg)}</p>
-        <div class="lk"><a href="#participar" data-modo="questionario" data-tema="${q.id}">Responder</a><a href="#publicacoes" data-ver="${q.id}">Publicações</a><a href="${calLink(q)}" target="_blank" rel="noopener">Calendário</a></div>
+        <div class="lk">${aberto(q) ? `<a href="#participar" data-modo="questionario" data-tema="${q.id}">Responder</a>` : `<span>Respostas a partir de ${curta(q.a)}</span>`}<a href="#publicacoes" data-ver="${q.id}">Publicações</a><a href="${calLink(q)}" target="_blank" rel="noopener">Adicionar ao calendário</a></div>
       </li>`;
     }).join('');
-    const total = (QZ.at(-1).b - QZ[0].a) / DIA + 1;
-    const feito = antes ? 0 : Math.min(total, (HOJE - QZ[0].a) / DIA + 1);
-    document.getElementById('prog-barra').style.width = (feito / total * 100) + '%';
     document.getElementById('prog-txt').textContent = antes ? 'Começa a 4 de janeiro' : depois ? 'Roteiro concluído' : 'Quinzena ' + (idx + 1) + ' de ' + QZ.length;
   }
 
@@ -87,7 +86,7 @@
     }).join('');
   }
   function render(){
-    const itens = [...lista.children];
+    const itens = [...lista.children].sort((x, y) => x.dataset.t - y.dataset.t);
     let vis = itens.filter(li => filtro === 'todos' || (filtro === 'saiu' ? li.dataset.saiu === 'true' : li.dataset.tema === filtro));
     if (filtro === 'todos') {
       // mostrar a partir da quinzena em curso
@@ -125,24 +124,24 @@
     const ini = n => n.split(/\s+/).filter(Boolean).map(p => p[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('').toUpperCase();
     const fotoEl = (f, cls) => f.foto ? `<img class="${cls}" src="${esc(f.foto)}" alt="Fotografia de ${esc(f.nome)}">` : `<span class="${cls}" aria-hidden="true">${f.nome ? esc(ini(f.nome)) : '?'}</span>`;
     const ul = document.getElementById('fund');
+    const temCv = f => (f.desportivo || []).length || f.profissional;
     ul.innerHTML = FUNDADORES.map((f, i) => f.nome ? `<li class="pessoa">${fotoEl(f, 'foto')}<h3>${esc(f.nome)}</h3>
-        <div class="mods">${(f.desportivo || []).map(d => `<span>${esc(d[0])}</span>`).join('')}</div>
-        <p>${esc(f.desportivo?.[0]?.[1] || '')}</p>
-        <button class="btn btn-verde" type="button" data-cv="${i}">Ver CV</button></li>`
+        ${temCv(f) ? `<div class="mods">${(f.desportivo || []).map(d => `<span>${esc(d[0])}</span>`).join('')}</div>
+        <button class="btn btn-verde" type="button" data-cv="${i}">Ver CV</button>` : '<p class="breve">Percurso a apresentar em breve</p>'}</li>`
       : `<li class="pessoa vaga"><span class="foto" aria-hidden="true">?</span><h3>A apresentar em breve</h3><p>Fundador ${i + 1} de ${FUNDADORES.length}</p></li>`).join('');
     const dlg = document.getElementById('cv');
     ul.addEventListener('click', e => {
       const b = e.target.closest('[data-cv]'); if (!b) return;
       const f = FUNDADORES[+b.dataset.cv];
       document.getElementById('cv-foto').innerHTML = fotoEl(f, 'foto');
-      document.getElementById('cv-nome').textContent = f.nome;
+      document.getElementById('cv-nome').textContent = f.nomeCompleto || f.nome;
       document.getElementById('cv-papel').textContent = f.papel || 'Fundador do Pensar Fluvial';
       const pr = f.profissional || {};
       const prof = document.getElementById('cv-prof'); prof.textContent = '';
-      const p = document.createElement('p'); p.style.margin = '0'; p.style.color = 'var(--cinza)';
+      const p = document.createElement('p'); 
       p.textContent = pr.texto || '';
       if (pr.link && /^https:\/\//.test(pr.link)) { const a = document.createElement('a'); a.href = pr.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' ' + pr.link.replace(/^https:\/\//, ''); a.style.fontWeight = '700'; p.appendChild(a); }
-      prof.appendChild(p);
+      prof.appendChild(p); prof.parentElement.hidden = !pr.texto && !pr.link;
       document.getElementById('cv-desp').innerHTML = (f.desportivo || []).map(d => `<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('');
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     });
@@ -153,19 +152,23 @@
   // Quem somos: aderentes
   {
     const fundNomes = new Set(FUNDADORES.filter(f => f.nome).map(f => f.nome.toLowerCase()));
-    const lista = [...ADERENTES].map(n => ({ n: String(n).trim() })).filter(x => x.n)
+    const lista = [...ADERENTES].map(a => Array.isArray(a) ? { n: String(a[0] || '').trim(), s: String(a[1] || '').trim() } : { n: String(a).trim(), s: '' }).filter(x => x.n)
       .sort((a, b) => (fundNomes.has(b.n.toLowerCase()) - fundNomes.has(a.n.toLowerCase())) || a.n.localeCompare(b.n, 'pt'));
     const el = document.getElementById('ader-lista'), q = document.getElementById('ader-q');
     const nEl = document.getElementById('ader-n'), nT = document.getElementById('ader-n-t');
     nEl.textContent = lista.length;
-    nT.textContent = lista.length === 1 ? 'pessoa juntou-se ao movimento' : 'pessoas juntaram-se ao movimento';
+    nT.textContent = lista.length === 1 ? 'sócio juntou-se ao movimento' : 'sócios juntaram-se ao movimento';
     const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    let tudo = false;
     function desenhar(){
       if (!lista.length) { el.innerHTML = '<div class="ader-vazio">A lista abre com as primeiras adesões.<br><a class="btn btn-verde" href="#participar" data-modo="aderir">Juntar-me ao movimento</a></div>'; q.disabled = true; return; }
-      const t = norm(q.value.trim());
-      const vis = lista.filter(x => !t || norm(x.n).includes(t));
-      el.innerHTML = vis.length ? `<table class="tab-ader"><thead><tr><th>Nome</th></tr></thead><tbody>${vis.map(x => `<tr${fundNomes.has(x.n.toLowerCase()) ? ' class="fundador"' : ''}><td>${esc(x.n)}</td></tr>`).join('')}</tbody></table>` : '<p class="ader-vazio">Ninguém com esse nome.</p>';
+      const pal = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+      const vis = lista.filter(x => { const n = norm(x.n + ' ' + x.s); return pal.every(p => n.includes(p)); });
+      const corte = tudo || pal.length ? vis : vis.slice(0, matchMedia('(max-width:600px)').matches ? 12 : 30);
+      el.innerHTML = vis.length ? `<ul class="nomes">${corte.map(x => `<li${fundNomes.has(x.n.toLowerCase()) ? ' class="fundador"' : ''}>${esc(x.n)}${x.s ? `<small>Sócio n.º ${esc(x.s)}</small>` : ''}</li>`).join('')}</ul>` +
+        (corte.length < vis.length ? `<button class="btn btn-verde" type="button" id="ader-mais">Ver todos os ${vis.length} nomes</button>` : '') : '<p class="ader-vazio">Ninguém com esse nome.</p>';
     }
+    el.addEventListener('click', e => { if (e.target.id === 'ader-mais') { tudo = true; desenhar(); } });
     q.addEventListener('input', desenhar); desenhar();
   }
 
@@ -204,12 +207,22 @@
   tabs('#pessoas .tab');
   const ativarQuem = tabs('.qtab');
   document.addEventListener('click', e => { const a = e.target.closest('a[data-quem]'); if (a) ativarQuem(document.getElementById(a.dataset.quem === 'aderentes' ? 'tab-ader' : 'tab-fund')); });
-  const ativarModo = tabs('.modo');
+  // Formulários: abrem numa janela, um de cada vez
+  const dlg = document.getElementById('dlg'), dlgT = document.getElementById('dlg-t');
+  const FORMS = { questionario: ['f-q', 'Dar opinião'], aderir: ['f-a', 'Juntar-me ao movimento'], historia: ['f-h', 'Partilhar a minha história'] };
+  function abrir(modo){
+    const [id, t] = FORMS[modo] || FORMS.questionario;
+    dlg.querySelectorAll('form').forEach(f => { f.hidden = f.id !== id; const m = f.querySelector('.msg'); m.className = 'msg'; m.textContent = ''; });
+    dlgT.textContent = t;
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.dlg-fechar')) dlg.close(); });
 
   // Tema e pergunta da quinzena no questionário
   const selTema = document.getElementById('q-tema');
   const pergL = document.getElementById('q-perg-l');
-  selTema.innerHTML = QZ.map((q, i) => `<option value="${q.id}">${i + 1}. ${esc(q.titulo)}${q === atual && !antes && !depois ? ' (em discussão)' : ''}</option>`).join('');
+  selTema.innerHTML = QZ.map((q, i) => !aberto(q) ? '' : `<option value="${q.id}">${i + 1}. ${esc(q.titulo)}, ${curta(q.a)} a ${curta(q.b)}${q === atual && !antes && !depois ? ' (em discussão)' : ''}</option>`).join('');
   const porId = id => QZ.find(q => q.id === id);
   function setTema(id){ selTema.value = id; pergL.textContent = porId(id).perg; }
   selTema.addEventListener('change', () => setTema(selTema.value));
@@ -218,23 +231,22 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-modo]');
     if (!a) return;
-    ativarModo(document.getElementById(a.dataset.modo === 'aderir' ? 'm-a' : 'm-q'));
+    e.preventDefault(); abrir(a.dataset.modo);
     if (a.dataset.tema) setTema(a.dataset.tema);
     else if (a.hasAttribute('data-tema-atual')) setTema(atual.id);
-    if (a.dataset.ajuda === 'historia') document.getElementById('a-h4').checked = true;
   });
 
   // Contadores
   document.querySelectorAll('.cont').forEach(c => {
     const ta = document.getElementById(c.dataset.for);
-    const up = () => { c.textContent = ta.value.length + ' / 500'; };
+    const up = () => { c.textContent = ta.value.length + ' / ' + ta.maxLength; };
     ta.addEventListener('input', up); up();
   });
 
   // Partilhar
   {
     const link = CONFIG.url || location.href.split('#')[0];
-    const texto = 'Pensar Fluvial: Honrar a História. Construir o Futuro. Um movimento de sócios, atletas e famílias para pensar o clube da próxima década. Junte-se à conversa:';
+    const texto = 'Pensar Fluvial: Honrar a História. Construir o Futuro. Um movimento de sócios, aberto à opinião de todos, para pensar o clube da próxima década. Junte-se à conversa:';
     const urls = {
       whatsapp: 'https://wa.me/?text=' + encodeURIComponent(texto + ' ' + link),
       facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link),
@@ -255,21 +267,33 @@
 
   // Envio
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  async function enviar(form, tipo, dados, corpo, msgOk){
-    const msg = form.querySelector('.msg');
-    if (CONFIG.supabase.url && CONFIG.supabase.chave) {
+  const TABELAS = { 'questionário': 'respostas', 'adesão': 'rpc/aderir', 'história': 'historias' };
+  const SB = CONFIG.supabase, cab = { apikey: SB.chave };
+  function limpar(form, msg, msgOk){
+    msg.className = 'msg ok'; msg.textContent = msgOk; form.reset(); setTema(atual.id);
+    form.querySelectorAll('.cont').forEach(c => { c.textContent = '0 / ' + document.getElementById(c.dataset.for).maxLength; });
+    msg.scrollIntoView({ block: 'nearest' });
+  }
+  // antes: tarefa opcional a cumprir antes de gravar (as fotografias da história). Se falhar, nada se perde e pode tentar de novo.
+  async function enviar(form, tipo, dados, corpo, msgOk, antes){
+    const msg = form.querySelector('.msg'), bt = form.querySelector('[type=submit]');
+    if (SB.url && SB.chave) {
+      bt.disabled = true; msg.className = 'msg'; msg.textContent = 'A enviar…';
       try {
-        const r = await fetch(CONFIG.supabase.url + '/rest/v1/' + (tipo === 'adesão' ? 'adesoes' : 'respostas'), { method: 'POST',
-          headers: { 'Content-Type': 'application/json', apikey: CONFIG.supabase.chave, Prefer: 'return=minimal' }, body: JSON.stringify(dados) });
-        if (!r.ok) throw new Error(r.status);
-        msg.className = 'msg ok'; msg.textContent = msgOk; form.reset(); setTema(atual.id);
-        form.querySelectorAll('.cont').forEach(c => { c.textContent = '0 / 500'; });
-        return;
-      } catch { if (!CONFIG.email) { msg.className = 'msg erro'; msg.textContent = 'Não foi possível enviar agora. Tente de novo dentro de momentos.'; return; } }
+        if (antes) await antes();
+        const r = await fetch(SB.url + '/rest/v1/' + TABELAS[tipo], { method: 'POST',
+          headers: { ...cab, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(dados) });
+        // História já gravada numa tentativa cuja resposta se perdeu (mesmo id): conta como enviada.
+        if (!r.ok && !(tipo === 'história' && r.status === 409)) throw new Error(r.status);
+        limpar(form, msg, msgOk); return true;
+      } catch {
+        if (antes || !CONFIG.email) { msg.className = 'msg erro'; msg.textContent = 'Não foi possível enviar agora. O que escreveu não se perdeu: tente de novo dentro de momentos.'; return false; }
+      } finally { bt.disabled = false; }
     }
-    if (!CONFIG.email) { msg.className = 'msg erro'; msg.textContent = 'O envio ainda não está ativo. Volte em breve: obrigado pelo interesse.'; return; }
+    if (!CONFIG.email) { msg.className = 'msg erro'; msg.textContent = 'O envio ainda não está ativo. Volte em breve: obrigado pelo interesse.'; return false; }
     location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Pensar Fluvial: ' + tipo) + '&body=' + encodeURIComponent(corpo);
     msg.className = 'msg ok'; msg.textContent = 'Abrimos o seu e-mail com as respostas: só falta carregar em enviar. Se não abrir, escreva para ' + CONFIG.email + '.';
+    return false;
   }
 
   document.getElementById('f-q').addEventListener('submit', e => {
@@ -290,22 +314,88 @@
     ].join('\n'), 'Obrigado. A sua contribuição foi recebida e será lida pela comissão.');
   });
 
+  // História: fotografias reduzidas no aparelho (lado maior 1600 px, JPEG, no máximo 1 MB) antes do envio.
+  // Envia-se sempre a fotografia redesenhada, nunca o ficheiro original, que pode trazer o local onde foi tirada.
+  let histId = null;
+  const fotos = [], fIn = document.getElementById('h-fotos'), fLista = document.getElementById('h-lista');
+  async function reduzir(file){
+    const bmp = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    for (const q of [.8, .65, .5, .35]) { const b = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); if (!b || b.size <= 1e6 || q === .35) return b; }
+  }
+  function desenharFotos(aviso){
+    fLista.innerHTML = fotos.map((f, i) => `<li><img src="${URL.createObjectURL(f.b)}" alt=""><span>${esc(f.n)}<br>${Math.round(f.b.size / 1024)} KB</span><button type="button" data-tirar="${i}">Remover</button></li>`).join('') + (aviso ? `<li class="fa">${aviso}</li>` : '');
+    fIn.disabled = fotos.length >= 3;
+  }
+  fIn.addEventListener('change', async () => {
+    let aviso = '';
+    for (const f of [...fIn.files]) {
+      if (fotos.length >= 3) { aviso = 'Só é possível enviar 3 fotografias.'; break; }
+      try { const b = await reduzir(f); if (!b) throw 0; fotos.push({ n: f.name, b }); } catch { aviso = 'Não foi possível ler uma das fotografias. Experimente em JPG ou PNG.'; }
+    }
+    // Mudou o conjunto de fotografias: novo id, para nunca ficar uma história antiga com fotografias a menos.
+    fotos.forEach(x => { x.ok = false; }); histId = null;
+    fIn.value = ''; desenharFotos(aviso);
+  });
+  fLista.addEventListener('click', e => { const b = e.target.closest('[data-tirar]'); if (b) { fotos.splice(+b.dataset.tirar, 1); fotos.forEach(x => { x.ok = false; }); histId = null; desenharFotos(); } });
+
+  document.getElementById('f-h').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, fd = new FormData(f), msg = f.querySelector('.msg'), err = [];
+    const no = (fd.get('nome') || '').trim(), em = (fd.get('email') || '').trim(), hi = (fd.get('historia') || '').trim();
+    if (!no) err.push('indique o nome');
+    if (!emailOk(em)) err.push('indique um e-mail válido');
+    if (hi.length < 20) err.push('escreva a sua história');
+    if (!fd.get('idade')) err.push('confirme que tem 18 anos ou mais');
+    if (!fd.get('consent')) err.push('aceite a utilização dos dados');
+    if (fotos.length && !fd.get('direitos')) err.push('confirme que pode partilhar as fotografias');
+    if (err.length) { msg.className = 'msg erro'; msg.textContent = 'Falta pouco: ' + err.join('; ') + '.'; return; }
+    // O mesmo id em todas as tentativas: as fotografias vão para historias/<id>/1.jpg a 3.jpg e só depois se grava a linha.
+    histId = histId || crypto.randomUUID();
+    const dados = { id: histId, nome: no, email: em, epoca: (fd.get('epoca') || '').trim(), historia: hi, fotos: fotos.length, direitos_fotos: !!fd.get('direitos'), publicar: !!fd.get('publicar') };
+    const subir = async () => {
+      for (const [i, ft] of fotos.entries()) {
+        if (ft.ok) continue;
+        const r = await fetch(`${SB.url}/storage/v1/object/historias/${histId}/${i + 1}.jpg`, { method: 'POST', headers: { ...cab, 'Content-Type': 'image/jpeg' }, body: ft.b });
+        // Fotografia já enviada numa tentativa anterior: o Supabase responde 400 com statusCode "409" no corpo.
+        if (!r.ok && r.status !== 409 && String((await r.json().catch(() => ({}))).statusCode) !== '409') throw new Error(r.status);
+        ft.ok = true;
+      }
+    };
+    enviar(f, 'história', dados, '', 'Obrigado. A sua história foi recebida. Entramos em contacto antes de publicar o que quer que seja.', subir)
+      .then(ok => { if (ok) { histId = null; fotos.length = 0; desenharFotos(); } });
+  });
+
   document.getElementById('f-a').addEventListener('submit', e => {
     e.preventDefault();
     const f = e.target, fd = new FormData(f), msg = f.querySelector('.msg'), err = [];
     const no = (fd.get('nome') || '').trim(), em = (fd.get('email') || '').trim();
     if (!no) err.push('indique o nome');
     if (!emailOk(em)) err.push('indique um e-mail válido');
+    const so = (fd.get('socio') || '').replace(/\D/g, '').replace(/^0+/, '');
+    if (!so || so.length > 7) err.push('indique um número de sócio válido');
     if (!fd.getAll('ajuda').length) err.push('escolha como gostaria de ajudar');
     if (!fd.get('idade')) err.push('confirme que tem 18 anos ou mais');
     if (!fd.get('consent')) err.push('aceite a utilização dos dados');
     if (err.length) { msg.className = 'msg erro'; msg.textContent = 'Falta pouco: ' + err.join('; ') + '.'; return; }
-    const so = (fd.get('socio') || '').trim();
-    const dados = { nome: no, email: em, socio: so, perfil: fd.getAll('perfil'), ajuda: fd.getAll('ajuda'), publicar_nome: !!fd.get('publicar'), mensagem: (fd.get('mensagem') || '').trim() };
+    const dados = { nome: no, email: em, socio: so, perfil: ['Sócio', ...fd.getAll('perfil')], ajuda: fd.getAll('ajuda'), publicar_nome: !!fd.get('publicar'), publicar_socio: !!fd.get('publicar'), info_candidatura: !!fd.get('candidatura'), mensagem: (fd.get('mensagem') || '').trim() };
     enviar(f, 'adesão', dados, [
       'Nome: ' + no, 'E-mail: ' + em, 'N.º de sócio: ' + (so || '-'), 'Ligação: ' + (dados.perfil.join(', ') || 'não indicada'),
       'Como ajudar: ' + dados.ajuda.join('; '), 'Publicar o nome na lista: ' + (dados.publicar_nome ? 'sim' : 'não'), '', 'Mensagem:', dados.mensagem || '-'
-    ].join('\n'), 'Obrigado por se juntar ao Pensar Fluvial. Entraremos em contacto em breve.');
+    ].join('\n'), 'Obrigado. Recebemos a sua adesão ao Pensar Fluvial. Se já tinha aderido, a sua adesão mantém-se.');
+  });
+
+  // Abrir sempre no topo. Os links internos deslocam a página sem mudar o endereço, para que recarregar não salte para uma secção.
+  // Um endereço partilhado com #secção continua a abrir nessa secção.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const alvo = h => { try { return h.length > 1 ? document.querySelector(h) : null; } catch { return null; } };
+  if (alvo(location.hash)) addEventListener('load', () => alvo(location.hash).scrollIntoView());
+  else scrollTo(0, 0);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    const t = alvo(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView(); }
   });
 }
-

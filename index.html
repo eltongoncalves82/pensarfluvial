@@ -4,29 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pensar Fluvial · Honrar a História. Construir o Futuro.</title>
-<meta name="description" content="Pensar Fluvial: um movimento de sócios, atletas e famílias para pensar o Clube Fluvial Portuense de 2030. Honrar a História. Construir o Futuro.">
-<link rel="canonical" href="https://pensarfluvial.pt/">
+<meta name="description" content="Pensar Fluvial: um movimento de sócios, aberto à opinião de todos, para pensar o Clube Fluvial Portuense de 2030. Honrar a História. Construir o Futuro.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
-<meta property="og:url" content="https://pensarfluvial.pt/">
 <meta property="og:title" content="Pensar Fluvial">
-<meta property="og:description" content="Honrar a História. Construir o Futuro. Um movimento de sócios, atletas e famílias para pensar o clube da próxima década.">
-<meta property="og:image" content="https://pensarfluvial.pt/partilha.png">
+<meta property="og:description" content="Honrar a História. Construir o Futuro. Um movimento de sócios, aberto à opinião de todos, para pensar o clube da próxima década.">
+<meta property="og:url" content="https://pensarfluvial.pt/">
+<meta property="og:image" content="https://pensarfluvial.pt/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pensar Fluvial. Honrar a História. Construir o Futuro.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="tipos/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
 
+
 <!-- CABEÇALHO -->
 <header class="nav">
   <div class="wrap">
     <a class="marca" href="#topo" aria-label="Pensar Fluvial, início">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#1A8363"/><path d="M6 17c3-3 6 3 9 0s6 3 9 0M6 12c3-3 6 3 9 0s6 3 9 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-      Pensar Fluvial
+      <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#1A8363"/><path d="M6 17c3-3 6 3 9 0s6 3 9 0M6 12c3-3 6 3 9 0s6 3 9 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Pensar Fluvial<small>Um movimento de sócios, aberto à opinião de todos</small></span>
     </a>
     <ul class="menu" id="menu">
       <li><button type="button" aria-expanded="false">O movimento</button>
@@ -39,6 +40,8 @@
           <li><a href="#faq">Perguntas frequentes</a></li>
         </ul>
       </li>
+      <li><a href="#roteiro">Roteiro</a></li>
+      <li><a href="#publicacoes">Publicações</a></li>
       <li><button type="button" aria-expanded="false">Temas</button>
         <ul class="sub">
           <li><a href="#pilares" data-pilar="gov">Governação Moderna</a></li>
@@ -48,68 +51,47 @@
           <li><a href="#pilares" data-pilar="com">Comunidade e Marca</a></li>
         </ul>
       </li>
-      <li><a href="#publicacoes">Publicações</a></li>
-      <li><a href="#factos">+Fluvial</a></li>
-      <li><a href="#roteiro">Roteiro</a></li>
       <li><a href="#biblioteca">Biblioteca</a></li>
+      <li><a href="#factos">+Fluvial</a></li>
+      <li class="so-tel"><a href="#participar" data-modo="questionario">Dar opinião</a></li>
+      <li class="so-tel"><a href="#participar" data-modo="aderir">Juntar-me</a></li>
     </ul>
     <div class="acoes">
       <a class="btn btn-linha" href="#participar" data-modo="aderir">Juntar-me</a>
       <a class="btn btn-ambar" href="#participar" data-modo="questionario">Dar opinião</a>
     </div>
-    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 
 <main id="conteudo">
 
-<!-- HERO -->
-<section class="hero" id="topo">
-  <div class="wrap hero-grid">
+<!-- TOPO -->
+<section class="topo" id="topo">
+  <div class="ceu">
+    <picture><source media="(max-width:700px)" srcset="fotos/nadador-telemovel.webp"><img src="fotos/nadador.webp" alt="Nadador a nadar mariposa numa piscina" fetchpriority="high"></picture>
+    <h1><span>Pensar</span> <span>Fluvial</span></h1>
+    <canvas class="agua" aria-hidden="true"></canvas>
+  </div>
+  <div class="wrap abre">
     <div>
-      <p class="kicker">Um movimento de sócios, atletas e famílias</p>
-      <h1>Pensar Fluvial</h1>
       <p class="lema"><strong>Honrar a História.</strong> Construir o Futuro.</p>
+      <p class="mov">150 anos de história, 1876–2026.</p>
       <p class="intro">O Fluvial chegou aos 150 anos porque cada geração cuidou do que recebeu e o deixou melhor. Queremos pensar, em conjunto, o clube da próxima década: uma evolução, não uma rutura.</p>
       <div class="botoes">
         <a class="btn btn-ambar" href="#participar" data-modo="questionario">Dar a minha opinião</a>
         <a class="btn btn-linha" href="#manifesto">Ler o manifesto</a>
       </div>
     </div>
-    <aside>
-      <div class="anos" aria-hidden="true"><b>150</b>anos de história · 1876–2026</div>
-      <div class="destaque" id="agora" aria-live="polite">
-        <span class="etq" id="agora-etq">Arranca a 4 de janeiro</span>
-        <h2 id="agora-tema">Lançamento: ouvir o Fluvial</h2>
-        <p id="agora-datas" class="datas">4 – 17 jan · sessão pública «Pensar Fluvial 2030»</p>
-        <div class="barra" aria-hidden="true"><i id="agora-barra"></i></div>
-        <p class="perg-l">Pergunta da quinzena</p>
-        <p id="agora-perg" class="perg">O que deve mudar e o que deve permanecer no Fluvial?</p>
-        <div class="agora-acoes"><a class="btn btn-ambar" href="#participar" data-modo="questionario" data-tema-atual>Responder</a><a class="cal" id="agora-cal" href="#roteiro" target="_blank" rel="noopener">Adicionar ao calendário</a></div>
-      </div>
+    <aside class="agora" id="agora" aria-live="polite">
+      <p class="etq" id="agora-etq">Arranca a 4 de janeiro</p>
+      <p class="perg-l">Pergunta da quinzena</p>
+      <p id="agora-perg" class="perg">O que deve mudar e o que deve permanecer no Fluvial?</p>
+      <div class="raia" aria-hidden="true"><i id="agora-barra"></i></div>
+      <h2 id="agora-tema">Lançamento: ouvir o Fluvial</h2>
+      <p id="agora-datas" class="datas">4 – 17 jan · sessão pública «Pensar Fluvial 2030»</p>
+      <div class="agora-acoes"><a href="#participar" data-modo="questionario" data-tema-atual>Responder</a><a class="cal" id="agora-cal" href="#roteiro" target="_blank" rel="noopener">Adicionar ao calendário</a></div>
     </aside>
-  </div>
-  <svg class="ondas" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 100 C 180 60 360 140 540 100 S 900 60 1080 100 S 1380 140 1560 100 V200 H0Z" fill="#0E4D3A"/>
-    <path d="M0 130 C 200 95 380 165 580 130 S 960 95 1160 130 S 1440 165 1600 130 V200 H0Z" fill="#14644B"/>
-    <path d="M0 162 C 220 138 400 186 620 162 S 1000 138 1220 162 S 1460 186 1600 162 V200 H0Z" fill="#1A8363"/>
-  </svg>
-</section>
-
-<!-- PUBLICAÇÕES -->
-<section id="publicacoes">
-  <div class="wrap">
-    <div class="cab">
-      <div>
-        <p class="kicker">Publicações</p>
-        <h2>Publicações do movimento</h2>
-        <p class="lead">Duas publicações por semana, à segunda e à quinta, sobre o tema da quinzena. Filtre por tema ou veja só o que já saiu.</p>
-      </div>
-    </div>
-    <div class="filtros" role="group" aria-label="Filtrar publicações por tema" id="filtros"></div>
-    <ul class="lista-pub" id="lista-pub"></ul>
-    <p class="vazio" id="vazio">Ainda não há publicações deste tema. Volte em breve.</p>
-    <button class="btn btn-contorno" id="mais-pub" type="button">Mais publicações</button>
   </div>
 </section>
 
@@ -118,22 +100,24 @@
   <div class="wrap">
     <div class="man-grid">
       <div>
-        <p class="kicker">Manifesto</p>
         <h2>Porque nasce o Pensar Fluvial</h2>
         <p class="lead">O Clube Fluvial Portuense é o clube desportivo mais antigo do Porto. Fazemos parte de uma história que começou em 1876, no rio, e que continua todos os dias nas piscinas, nos barcos e na vida do clube.</p>
-        <p>O Pensar Fluvial nasce do respeito por esse legado e da vontade de preparar a próxima década. Não parte de críticas nem de cargos. Parte de perguntas: que clube queremos em 2030, o que deve mudar e o que deve permanecer.</p>
+        <p>O Pensar Fluvial nasce do respeito por esse legado e da vontade de preparar a próxima década. Parte de perguntas: que clube queremos em 2030, o que deve mudar e o que deve permanecer.</p>
+        <p class="forte">Primeiro ouvimos os sócios. O que fizermos a seguir nasce daí.</p>
         <p>Acreditamos que as respostas estão nas pessoas que fazem o Fluvial: atletas, famílias, sócios, treinadores, colaboradores e antigos dirigentes. Por isso, o primeiro passo é ouvir.</p>
       </div>
-      <aside class="citacao">
-        <span class="aspas" aria-hidden="true">&ldquo;</span>
-        <blockquote>O Fluvial não precisa de escolher entre tradição e inovação. Precisa de unir ambas para construir o próximo ciclo da sua história.</blockquote>
-        <p>Renovar sem romper.</p>
-      </aside>
     </div>
-
+  </div>
+  <figure class="citacao">
+    <img src="fotos/remo-quatro.webp" alt="Quatro remadores num barco de competição, vistos de cima" loading="lazy">
+    <figcaption>
+      <blockquote>O Fluvial não precisa de escolher entre tradição e inovação. Precisa de unir ambas para construir o próximo ciclo da sua história.</blockquote>
+      <p>Renovar sem romper.</p>
+    </figcaption>
+  </figure>
+  <div class="wrap">
     <div id="principios">
-      <p class="kicker">Declaração de princípios</p>
-      <h2>Oito compromissos</h2>
+      <h2>Declaração de princípios: oito compromissos</h2>
       <ol class="princ">
         <li><b>Respeito pelo legado</b><span>O que foi construído é a base de tudo o que vem a seguir.</span></li>
         <li><b>Os sócios no centro</b><span>O clube existe para quem o faz e o sustenta.</span></li>
@@ -151,11 +135,9 @@
 <!-- QUEM SOMOS -->
 <section class="quem" id="quem">
   <div class="wrap">
-    <div class="cab"><div>
-      <p class="kicker">Quem somos</p>
-      <h2>As pessoas do Pensar Fluvial</h2>
-      <p class="lead">Sete sócios deram o primeiro passo. Todos os que se juntam fazem o movimento crescer.</p>
-    </div></div>
+    <div class="cab"><h2>As pessoas do Pensar Fluvial</h2>
+      <p class="lead">Sete sócios deram o primeiro passo. Cada sócio que se junta faz o movimento crescer.</p>
+    </div>
     <div class="tabs" role="tablist" aria-label="Quem somos">
       <button class="tab qtab" role="tab" id="tab-fund" aria-controls="p-fund" aria-selected="true">Fundadores</button>
       <button class="tab qtab" role="tab" id="tab-ader" aria-controls="p-ader" aria-selected="false" tabindex="-1">Quem se juntou</button>
@@ -165,43 +147,135 @@
     </div>
     <div id="p-ader" role="tabpanel" aria-labelledby="tab-ader" hidden>
       <div class="ader-topo">
-        <div class="contagem" aria-live="polite"><b id="ader-n">0</b><span id="ader-n-t">pessoas juntaram-se ao movimento</span></div>
-        <label class="procura"><span class="skip">Procurar por nome</span><input type="search" id="ader-q" placeholder="Procurar por nome"></label>
+        <div class="contagem" aria-live="polite"><b id="ader-n">0</b><span id="ader-n-t">sócios juntaram-se ao movimento</span></div>
+        <label class="procura"><span class="skip">Procurar por nome ou número de sócio</span><input type="search" id="ader-q" placeholder="Procurar por nome ou número"></label>
       </div>
       <div id="ader-lista"></div>
-      <p class="nota-priv">Só aparece nesta lista quem o autorizou, e apenas com o nome. Para sair da lista, basta escrever-nos.</p>
+      <p class="nota-priv">Só aparece nesta lista quem o autorizou, com o nome e o número de sócio. Para sair da lista, basta escrever-nos.</p>
     </div>
   </div>
   <dialog class="cv" id="cv" aria-labelledby="cv-nome">
-    <div class="cv-topo" style="position:relative">
+    <div class="cv-topo">
       <div id="cv-foto"></div>
       <div><h3 id="cv-nome"></h3><p id="cv-papel"></p></div>
       <button class="fechar" type="button" id="cv-fechar" aria-label="Fechar">&times;</button>
     </div>
     <div class="cv-corpo">
       <div class="bloco"><h4>Percurso profissional</h4><div id="cv-prof"></div></div>
-      <div class="bloco" style="margin-bottom:0"><h4>Percurso desportivo</h4><ul id="cv-desp"></ul></div>
+      <div class="bloco"><h4>Percurso desportivo</h4><ul id="cv-desp"></ul></div>
     </div>
   </dialog>
 </section>
-
-<!-- +FLUVIAL (FACTOS) -->
-<section id="factos">
+<!-- COMO FUNCIONA -->
+<section class="como" id="como">
   <div class="wrap">
-    <div class="cab">
-      <div>
-        <p class="kicker">+Fluvial</p>
-        <h2>O que já temos para construir</h2>
-        <p class="lead">Evoluir começa por reconhecer o que o clube já faz bem. Seis factos sobre o Fluvial de hoje.</p>
-      </div>
+    <div class="cab"><h2>Como funciona: ouvir, propor, decidir em conjunto</h2>
     </div>
-    <div class="factos-grid">
-      <article class="facto"><div class="num">1876</div><h3>O clube desportivo mais antigo do Porto</h3><p>Uma história com 150 anos, ligada ao rio e à cidade.</p><span class="tag pil">Comunidade e Marca</span></article>
-      <article class="facto"><div class="num">8</div><h3>Oito áreas desportivas na água</h3><p>Natação pura, polo aquático, remo, artística, adaptada, masters, águas abertas e escola desportiva.</p><span class="tag pil">Performance Desportiva</span></article>
-      <article class="facto"><div class="num">2021–25</div><h3>Relatórios e contas no site do clube</h3><p>Cinco anos de contas já estão disponíveis para consulta.</p><span class="tag pil">Governação Moderna</span></article>
-      <article class="facto"><div class="num">4×</div><h3>Contas examinadas quatro vezes por ano</h3><p>O Conselho Fiscal examina a contabilidade todos os trimestres.</p><span class="tag pil">Governação Moderna</span></article>
-      <article class="facto"><div class="num">App</div><h3>Uma app que já existe</h3><p>A App Fluvial já tem cartão de sócio e pagamentos: é a base para servir famílias e sócios.</p><span class="tag pil">Transformação Digital e IA</span></article>
-      <article class="facto"><div class="num">31 mar</div><h3>Contas e plano votados todos os anos</h3><p>A Assembleia Geral vota as contas e o plano até 31 de março.</p><span class="tag pil">Sustentabilidade Financeira</span></article>
+    <ol class="passos">
+      <li><b>Ouvir</b><span>Questionário aberto e sessão pública para recolher prioridades.</span></li>
+      <li><b>Debater</b><span>Um tema por quinzena, com duas publicações por semana e uma conversa aberta.</span></li>
+      <li><b>Propor</b><span>Ideias concretas por pilar, revistas com o que ouvimos.</span></li>
+      <li><b>Prestar contas</b><span>Resultados do questionário e das sessões partilhados com todos.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ROTEIRO -->
+<section id="roteiro">
+  <div class="wrap">
+    <div class="cab"><h2>Roteiro: um tema por quinzena</h2>
+      <p class="lead">De 4 de janeiro ao fim de março, cada quinzena é dedicada a um tema, com uma pergunta aos sócios e uma conversa aberta. Há tempo para ler, pensar e responder.</p>
+    </div>
+    <p class="prog" id="prog-txt">Começa a 4 de janeiro</p>
+    <div class="rio" id="rio"><svg aria-hidden="true"></svg><ol class="rot" id="rot"></ol></div>
+    <p class="nota">Datas, locais e horários das conversas abertas a anunciar em cada quinzena. «Adicionar ao calendário» cria um lembrete para o período do tema.</p>
+  </div>
+</section>
+
+<!-- PARTICIPAR -->
+<section id="participar">
+  <div class="wrap part-grid">
+    <div class="lado">
+      <h2>O Fluvial <span class="nq">pensa-se</span> em conjunto</h2>
+      <p class="lead">Dar opinião é para todos e demora dois minutos. Se é sócio do clube, pode também juntar-se ao movimento e ajudar a construir as propostas.</p>
+      <ul>
+        <li>As respostas definem as prioridades das sessões temáticas.</li>
+        <li>Os resultados são partilhados na sessão pública.</li>
+        <li>Os seus dados são usados apenas pelo movimento e pode pedir que sejam apagados.</li>
+      </ul>
+    </div>
+
+    <div class="escolhas">
+      <a class="escolha e1" href="#participar" data-modo="questionario" data-tema-atual><b>Dar opinião</b><span>Aberto a todos. Dois minutos, e pode responder sem indicar o nome.</span></a>
+      <a class="escolha e2" href="#participar" data-modo="aderir"><b>Juntar-me ao movimento</b><span>Só para sócios do clube: receber novidades e ajudar a construir as propostas.</span></a>
+      <a class="escolha e3" href="#participar" data-modo="historia"><b>Partilhar a minha história</b><span>Memórias e fotografias do Fluvial, para as Gerações Fluvial.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICAÇÕES -->
+<section id="publicacoes">
+  <div class="wrap">
+    <div class="cab"><h2>Publicações do movimento</h2>
+        <p class="lead">Duas publicações por semana, à segunda e à quinta, sobre o tema da quinzena. Filtre por tema ou veja só o que já saiu.</p>
+      </div>
+    <div class="filtros" role="group" aria-label="Filtrar publicações por tema" id="filtros"></div>
+    <ul class="lista-pub" id="lista-pub"></ul>
+    <p class="vazio" id="vazio">Ainda não há publicações deste tema. Volte em breve.</p>
+    <button class="btn btn-contorno" id="mais-pub" type="button">Mais publicações</button>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section class="pilares" id="pilares">
+  <div class="wrap pil-grid">
+    <img src="fotos/cordas.webp" alt="Cordas de pista numa piscina" loading="lazy">
+    <div>
+    <div class="cab"><h2>Temas em reflexão: cinco pilares para o Fluvial de 2030</h2>
+      <p class="lead">Cada pilar junta ideias já trabalhadas e perguntas em aberto.</p>
+    </div>
+    <div class="acordeao">
+      <details class="pilar" id="pilar-gov" open>
+        <summary><h3>Governação Moderna<span class="s">Um clube bem gerido e que presta contas</span></h3><span class="mais" aria-hidden="true"></span></summary>
+        <div class="corpo">
+          <div><h5>O que queremos</h5><ul><li>Quem decide, quem executa e quem responde, de forma clara</li><li>Contas, regras e decisões à vista dos sócios</li><li>Regras escritas e iguais para todos, incluindo conflitos de interesses</li></ul></div>
+          <div><h5>Ideias em discussão</h5><ul><li>Pelouros atribuídos e publicados</li><li>Gestão executiva profissional, orientada pela Direção</li><li>Provedor do Sócio e canal de sugestões com resposta</li><li>Um plano Fluvial 2037, feito com os sócios</li></ul></div>
+          <button class="ver" type="button" data-filtro="gov">Ver publicações sobre este tema</button>
+        </div>
+      </details>
+      <details class="pilar" id="pilar-des">
+        <summary><h3>Performance Desportiva<span class="s">Formar campeões com um percurso claro</span></h3><span class="mais" aria-hidden="true"></span></summary>
+        <div class="corpo">
+          <div><h5>O que queremos</h5><ul><li>Uma referência nacional na formação e no rendimento</li><li>A natação pura como base e referência das outras disciplinas, com equidade entre modalidades</li><li>O remo como parte central da identidade do clube</li></ul></div>
+          <div><h5>Ideias em discussão</h5><ul><li>Academia Fluvial, da aprendizagem à elite</li><li>Captação nas escolas do Porto e de Gaia</li><li>Formação anual para todos os treinadores</li><li>Centro de performance com parceiros académicos e clínicos</li></ul></div>
+          <button class="ver" type="button" data-filtro="des">Ver publicações sobre este tema</button>
+        </div>
+      </details>
+      <details class="pilar" id="pilar-dig">
+        <summary><h3>Transformação Digital e IA<span class="s">Tudo num só sítio, ao serviço das pessoas</span></h3><span class="mais" aria-hidden="true"></span></summary>
+        <div class="corpo">
+          <div><h5>O que queremos</h5><ul><li>Sócios, atletas e famílias servidos digitalmente, sem deixar ninguém para trás</li><li>Decisões apoiadas em dados atualizados</li><li>Inteligência artificial com supervisão humana: a IA sinaliza, as pessoas decidem</li></ul></div>
+          <div><h5>Ideias em discussão</h5><ul><li>Alargar a app do clube a famílias e sócios</li><li>Passaporte digital de cada atleta</li><li>Painel mensal de indicadores para a Direção</li><li>Assistente digital para horários, provas e inscrições</li></ul></div>
+          <button class="ver" type="button" data-filtro="dig">Ver publicações sobre este tema</button>
+        </div>
+      </details>
+      <details class="pilar" id="pilar-fin">
+        <summary><h3>Sustentabilidade Financeira<span class="s">Crescer primeiro com o que já temos</span></h3><span class="mais" aria-hidden="true"></span></summary>
+        <div class="corpo">
+          <div><h5>O que queremos</h5><ul><li>Contas equilibradas, todos os anos</li><li>Rentabilizar melhor as instalações: piscinas de grande qualidade com horários e espaços por ocupar</li><li>Aumentar receitas sem comprometer a missão desportiva e formativa</li><li>Medir margem, não só faturação: cada iniciativa tem de compensar os recursos que usa</li></ul></div>
+          <div><h5>Ideias em discussão</h5><ul><li><b>Maximizar a capacidade:</b> ocupação da piscina por pista e hora, cedência de pistas e espaços</li><li><b>Diversificar a oferta:</b> adultos e seniores, escolas, empresas e serviços personalizados</li><li><b>Desenvolver o comercial:</b> protocolos, eventos, estágios, patrocínios e publicidade</li><li>Parcerias com vantagens para os sócios e embaixadores da marca Fluvial</li><li>Uma função comercial dedicada e um painel mensal de acompanhamento</li></ul></div>
+          <button class="ver" type="button" data-filtro="fin">Ver publicações sobre este tema</button>
+        </div>
+      </details>
+      <details class="pilar" id="pilar-com">
+        <summary><h3>Comunidade e Marca<span class="s">Mais pertença, mais Porto</span></h3><span class="mais" aria-hidden="true"></span></summary>
+        <div class="corpo">
+          <div><h5>O que queremos</h5><ul><li>Uma identidade forte e coerente em tudo o que o clube faz</li><li>Mais pertença e envolvimento de sócios e famílias</li><li>Uma ligação ativa à cidade do Porto e ao Douro</li></ul></div>
+          <div><h5>Ideias em discussão</h5><ul><li>Dia da Comunidade Fluvial, uma vez por ano</li><li>«Gerações Fluvial»: as histórias de quem passou pelo clube</li><li>Reconhecimento de atletas, treinadores, voluntários e sócios</li><li>Parcerias com escolas, universidade e associações locais</li></ul></div>
+          <button class="ver" type="button" data-filtro="com">Ver publicações sobre este tema</button>
+        </div>
+      </details>
+    </div>
     </div>
   </div>
 </section>
@@ -209,9 +283,8 @@
 <!-- PARA QUEM -->
 <section class="para" id="pessoas">
   <div class="wrap">
-    <p class="kicker">Para quem</p>
     <h2>Um clube que serve quem o faz</h2>
-    <p class="lead" style="margin-bottom:30px">Cada pessoa do Fluvial deve saber o que se passa, ser ouvida e ter a vida facilitada.</p>
+    <p class="lead">Cada pessoa do Fluvial deve saber o que se passa, ser ouvida e ter a vida facilitada.</p>
     <div class="tabs" role="tablist" aria-label="Escolha o seu perfil">
       <button class="tab" role="tab" id="tab-atletas" aria-controls="p-atletas" aria-selected="true">Atletas</button>
       <button class="tab" role="tab" id="tab-familias" aria-controls="p-familias" aria-selected="false" tabindex="-1">Famílias</button>
@@ -247,81 +320,49 @@
   </div>
 </section>
 
-<!-- PILARES -->
-<section class="pilares" id="pilares">
+<!-- BIBLIOTECA -->
+<section id="biblioteca">
   <div class="wrap">
-    <div class="cab"><div>
-      <p class="kicker">Temas em reflexão</p>
-      <h2>Cinco pilares para o Fluvial de 2030</h2>
-      <p class="lead">Cada pilar junta ideias já trabalhadas e perguntas em aberto.</p>
-    </div></div>
-    <div class="acordeao">
-      <details class="pilar" id="pilar-gov" open>
-        <summary><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6"/></svg></span><h3>Governação Moderna<span class="s">Um clube bem gerido e que presta contas</span></h3><span class="mais" aria-hidden="true">+</span></summary>
-        <div class="corpo">
-          <div><h5>O que queremos</h5><ul><li>Quem decide, quem executa e quem responde, de forma clara</li><li>Contas, regras e decisões à vista dos sócios</li><li>Regras escritas e iguais para todos, incluindo conflitos de interesses</li></ul></div>
-          <div><h5>Ideias em discussão</h5><ul><li>Pelouros atribuídos e publicados</li><li>Gestão executiva profissional, orientada pela Direção</li><li>Provedor do Sócio e canal de sugestões com resposta</li><li>Um plano Fluvial 2037, feito com os sócios</li></ul></div>
-          <button class="ver" type="button" data-filtro="gov">Ver publicações sobre este tema</button>
-        </div>
-      </details>
-      <details class="pilar" id="pilar-des">
-        <summary><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><h3>Performance Desportiva<span class="s">Formar campeões com um percurso claro</span></h3><span class="mais" aria-hidden="true">+</span></summary>
-        <div class="corpo">
-          <div><h5>O que queremos</h5><ul><li>Uma referência nacional na formação e no rendimento</li><li>A natação pura como base e referência das outras disciplinas, com equidade entre modalidades</li><li>O remo como parte central da identidade do clube</li></ul></div>
-          <div><h5>Ideias em discussão</h5><ul><li>Academia Fluvial, da aprendizagem à elite</li><li>Captação nas escolas do Porto e de Gaia</li><li>Formação anual para todos os treinadores</li><li>Centro de performance com parceiros académicos e clínicos</li></ul></div>
-          <button class="ver" type="button" data-filtro="des">Ver publicações sobre este tema</button>
-        </div>
-      </details>
-      <details class="pilar" id="pilar-dig">
-        <summary><span class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Transformação Digital e IA<span class="s">Tudo num só sítio, ao serviço das pessoas</span></h3><span class="mais" aria-hidden="true">+</span></summary>
-        <div class="corpo">
-          <div><h5>O que queremos</h5><ul><li>Sócios, atletas e famílias servidos digitalmente, sem deixar ninguém para trás</li><li>Decisões apoiadas em dados atualizados</li><li>Inteligência artificial com supervisão humana: a IA sinaliza, as pessoas decidem</li></ul></div>
-          <div><h5>Ideias em discussão</h5><ul><li>Alargar a app do clube a famílias e sócios</li><li>Passaporte digital de cada atleta</li><li>Painel mensal de indicadores para a Direção</li><li>Assistente digital para horários, provas e inscrições</li></ul></div>
-          <button class="ver" type="button" data-filtro="dig">Ver publicações sobre este tema</button>
-        </div>
-      </details>
-      <details class="pilar" id="pilar-fin">
-        <summary><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Sustentabilidade Financeira<span class="s">Crescer primeiro com o que já temos</span></h3><span class="mais" aria-hidden="true">+</span></summary>
-        <div class="corpo">
-          <div><h5>O que queremos</h5><ul><li>Contas equilibradas, todos os anos</li><li>Rentabilizar melhor as instalações: piscinas de grande qualidade com horários e espaços por ocupar</li><li>Aumentar receitas sem comprometer a missão desportiva e formativa</li><li>Medir margem, não só faturação: cada iniciativa tem de compensar os recursos que usa</li></ul></div>
-          <div><h5>Ideias em discussão</h5><ul><li><b>Maximizar a capacidade:</b> ocupação da piscina por pista e hora, cedência de pistas e espaços</li><li><b>Diversificar a oferta:</b> adultos e seniores, escolas, empresas e serviços personalizados</li><li><b>Desenvolver o comercial:</b> protocolos, eventos, estágios, patrocínios e publicidade</li><li>Parcerias com vantagens para os sócios e embaixadores da marca Fluvial</li><li>Uma função comercial dedicada e um painel mensal de acompanhamento</li></ul></div>
-          <button class="ver" type="button" data-filtro="fin">Ver publicações sobre este tema</button>
-        </div>
-      </details>
-      <details class="pilar" id="pilar-com">
-        <summary><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 15.5c.9-.6 2-1 3-1 2.8 0 5 2.2 5 5"/></svg></span><h3>Comunidade e Marca<span class="s">Mais pertença, mais Porto</span></h3><span class="mais" aria-hidden="true">+</span></summary>
-        <div class="corpo">
-          <div><h5>O que queremos</h5><ul><li>Uma identidade forte e coerente em tudo o que o clube faz</li><li>Mais pertença e envolvimento de sócios e famílias</li><li>Uma ligação ativa à cidade do Porto e ao Douro</li></ul></div>
-          <div><h5>Ideias em discussão</h5><ul><li>Dia da Comunidade Fluvial, uma vez por ano</li><li>«Gerações Fluvial»: as histórias de quem passou pelo clube</li><li>Reconhecimento de atletas, treinadores, voluntários e sócios</li><li>Parcerias com escolas, universidade e associações locais</li></ul></div>
-          <button class="ver" type="button" data-filtro="com">Ver publicações sobre este tema</button>
-        </div>
-      </details>
+    <div class="cab"><h2>Biblioteca: documentos de reflexão</h2>
+      <p class="lead">Propostas de trabalho para discutir com os sócios. São versões abertas: o que ouvirmos vai mudá-las.</p>
+    </div>
+    <div class="bib">
+      <article class="doc"><div class="capa">Governação Moderna</div><h3>Um clube bem gerido e que presta contas</h3><p>Gestão profissional, transparência, integridade e sustentabilidade.</p><span class="tag esp">Em breve</span></article>
+      <article class="doc"><div class="capa">Natação e Remo 2027–2030</div><h3>Performance, digitalização e IA</h3><p>Academia Fluvial, passaporte do atleta, treinadores e centro de performance.</p><span class="tag esp">Em breve</span></article>
+      <article class="doc"><div class="capa">Estratégia Digital e IA</div><h3>Tudo num só sítio</h3><p>Seis programas para sócios, atletas, gestão e dados, com regras para menores.</p><span class="tag esp">Em breve</span></article>
+      <article class="doc"><div class="capa">Crescimento das receitas</div><h3>Rentabilizar, diversificar, sustentar</h3><p>Três programas para usar melhor as instalações, alargar a oferta e reforçar a área comercial.</p><span class="tag esp">Em breve</span></article>
+      <article class="doc"><div class="capa">Comunidade &amp; Marca</div><h3>Ambição 2030</h3><p>Identidade, ativos da marca, comunidade, notoriedade e ligação ao Porto.</p><span class="tag esp">Em breve</span></article>
+    </div>
+    <p class="nota">Os documentos completos são apresentados nas sessões temáticas.</p>
+  </div>
+</section>
+<!-- +FLUVIAL (FACTOS) -->
+<section id="factos">
+  <img class="larga" src="fotos/piscina.webp" alt="Água de uma piscina ao fim do dia, com uma corda de pista" loading="lazy">
+  <div class="wrap">
+    <div class="cab"><h2>+Fluvial: o que já temos para construir</h2>
+        <p class="lead">Evoluir começa por reconhecer o que o clube já faz bem. Seis factos sobre o Fluvial de hoje.</p>
+      </div>
+    <div class="factos-grid">
+      <article class="facto"><div class="num">1876</div><h3>O clube desportivo mais antigo do Porto</h3><p>Uma história com 150 anos, ligada ao rio e à cidade.</p><span class="tag pil">Comunidade e Marca</span></article>
+      <article class="facto"><div class="num">8</div><h3>Oito áreas desportivas na água</h3><p>Natação pura, polo aquático, remo, artística, adaptada, masters, águas abertas e escola desportiva.</p><span class="tag pil">Performance Desportiva</span></article>
+      <article class="facto"><div class="num">2021–25</div><h3>Relatórios e contas no site do clube</h3><p>Cinco anos de contas já estão disponíveis para consulta.</p><span class="tag pil">Governação Moderna</span></article>
+      <article class="facto"><div class="num">4×</div><h3>Contas examinadas quatro vezes por ano</h3><p>O Conselho Fiscal examina a contabilidade todos os trimestres.</p><span class="tag pil">Governação Moderna</span></article>
+      <article class="facto"><div class="num">App</div><h3>Uma app que já existe</h3><p>A App Fluvial já tem cartão de sócio e pagamentos: é a base para servir famílias e sócios.</p><span class="tag pil">Transformação Digital e IA</span></article>
+      <article class="facto"><div class="num">31 mar</div><h3>Contas e plano votados todos os anos</h3><p>A Assembleia Geral vota as contas e o plano até 31 de março.</p><span class="tag pil">Sustentabilidade Financeira</span></article>
     </div>
   </div>
 </section>
 
-<!-- ROTEIRO -->
-<section id="roteiro">
-  <div class="wrap">
-    <div class="cab"><div>
-      <p class="kicker">Roteiro</p>
-      <h2>Um tema por quinzena</h2>
-      <p class="lead">De 4 de janeiro ao fim de março, cada quinzena é dedicada a um tema, com uma pergunta aos sócios e uma conversa aberta. Há tempo para ler, pensar e responder.</p>
-    </div></div>
-    <div class="prog"><span id="prog-txt">Começa a 4 de janeiro</span><div class="trilho" aria-hidden="true"><i id="prog-barra"></i></div></div>
-    <ol class="rot" id="rot"></ol>
-    <p class="nota">Datas, locais e horários das conversas abertas a anunciar em cada quinzena. «Adicionar ao calendário» cria um lembrete para o período do tema.</p>
-  </div>
-</section>
 
 <!-- GERAÇÕES FLUVIAL -->
 <section class="geracoes" id="geracoes">
+  <img class="larga" src="fotos/porto-douro.webp" alt="O Porto e o rio Douro vistos do ar" loading="lazy">
   <div class="wrap ger-grid">
     <div>
-      <p class="kicker">Gerações Fluvial</p>
-      <h2>Uma história feita por pessoas</h2>
+      <h2>Gerações Fluvial: uma história feita por pessoas</h2>
       <p>Cada geração de atletas, treinadores, dirigentes e sócios deixou uma marca no clube. Queremos reunir essas histórias, fotografias e memórias, para que o Fluvial de amanhã conheça o de ontem.</p>
-      <div class="botoes" style="margin-top:22px"><a class="btn btn-ambar" href="#participar" data-modo="aderir" data-ajuda="historia">Partilhar a minha história</a></div>
+      <div class="botoes"><a class="btn btn-ambar" href="#participar" data-modo="historia">Partilhar a minha história</a></div>
     </div>
     <div class="linha-tempo" aria-label="Linha do tempo do Fluvial">
       <div class="marco"><i></i><b>1876</b><span>Fundação do clube</span></div>
@@ -332,170 +373,21 @@
   </div>
 </section>
 
-<!-- BIBLIOTECA -->
-<section id="biblioteca">
-  <div class="wrap">
-    <div class="cab"><div>
-      <p class="kicker">Biblioteca</p>
-      <h2>Documentos de reflexão</h2>
-      <p class="lead">Propostas de trabalho para discutir com os sócios. São versões abertas: o que ouvirmos vai mudá-las.</p>
-    </div></div>
-    <div class="bib">
-      <article class="doc"><div class="capa">Governação Moderna</div><h3>Um clube bem gerido e que presta contas</h3><p>Gestão profissional, transparência, integridade e sustentabilidade.</p><span class="tag esp">Versão para discussão</span></article>
-      <article class="doc"><div class="capa">Natação e Remo 2027–2030</div><h3>Performance, digitalização e IA</h3><p>Academia Fluvial, passaporte do atleta, treinadores e centro de performance.</p><span class="tag esp">Versão para discussão</span></article>
-      <article class="doc"><div class="capa">Estratégia Digital e IA</div><h3>Tudo num só sítio</h3><p>Seis programas para sócios, atletas, gestão e dados, com regras para menores.</p><span class="tag esp">Versão para discussão</span></article>
-      <article class="doc"><div class="capa">Crescimento das receitas</div><h3>Rentabilizar, diversificar, sustentar</h3><p>Três programas para usar melhor as instalações, alargar a oferta e reforçar a área comercial.</p><span class="tag esp">Versão para discussão</span></article>
-      <article class="doc"><div class="capa">Comunidade &amp; Marca</div><h3>Ambição 2030</h3><p>Identidade, ativos da marca, comunidade, notoriedade e ligação ao Porto.</p><span class="tag esp">Versão para discussão</span></article>
-    </div>
-    <p class="nota">Os documentos completos são apresentados nas sessões temáticas. Pode pedi-los através do formulário de participação.</p>
-  </div>
-</section>
-
-<!-- COMO FUNCIONA -->
-<section class="como" id="como">
-  <div class="wrap">
-    <div class="cab"><div>
-      <p class="kicker">Como funciona</p>
-      <h2>Ouvir, propor, decidir em conjunto</h2>
-    </div></div>
-    <ol class="passos">
-      <li><b>Ouvir</b><span>Questionário aberto e sessão pública para recolher prioridades.</span></li>
-      <li><b>Debater</b><span>Um tema por quinzena, com duas publicações por semana e uma conversa aberta.</span></li>
-      <li><b>Propor</b><span>Ideias concretas por pilar, revistas com o que ouvimos.</span></li>
-      <li><b>Prestar contas</b><span>Resultados do questionário e das sessões partilhados com todos.</span></li>
-    </ol>
-  </div>
-</section>
 
 <!-- FAQ -->
 <section class="faq" id="faq">
   <div class="wrap faq-grid">
     <div>
-      <p class="kicker">Perguntas frequentes</p>
       <h2>O que precisa de saber</h2>
       <p class="lead">Se a sua pergunta não estiver aqui, escreva-nos através do formulário.</p>
     </div>
     <div>
-      <details><summary>O que é o Pensar Fluvial?</summary><p>Um movimento de sócios, atletas e famílias que quer pensar, em conjunto, o clube da próxima década. Parte do respeito pela história do Fluvial e procura uma evolução, não uma rutura.</p></details>
-      <details><summary>Preciso de ser sócio para participar?</summary><p>Não. Atletas, famílias, treinadores, colaboradores e antigos atletas e dirigentes são bem-vindos. No questionário indica a sua ligação ao clube.</p></details>
+      <details><summary>O que é o Pensar Fluvial?</summary><p>Um movimento de sócios do Clube Fluvial Portuense, aberto à opinião de todos, que quer pensar, em conjunto, o clube da próxima década. Parte do respeito pela história do Fluvial e procura uma evolução, não uma rutura.</p></details>
+      <details><summary>Preciso de ser sócio para participar?</summary><p>Para dar opinião, não: o questionário é aberto a todos, e nele indica a sua ligação ao clube. Para se juntar ao movimento, sim: a adesão é só para sócios do Clube Fluvial Portuense e pede o número de sócio.</p></details>
       <details><summary>Como funciona cada quinzena?</summary><p>Cada quinzena tem um tema, quatro publicações, uma pergunta aos sócios e uma conversa aberta. No fim, partilhamos um balanço do que ouvimos.</p></details>
       <details><summary>O que acontece às minhas respostas?</summary><p>São usadas apenas pelo movimento para preparar as propostas. Os resultados são partilhados de forma agregada, sem identificar ninguém. Pode pedir a qualquer momento que os seus dados sejam apagados.</p></details>
-      <details><summary>Posso contribuir num tema que já passou?</summary><p>Sim. No questionário pode escolher qualquer tema. Todas as contribuições são lidas até ao fim do roteiro.</p></details>
+      <details><summary>Posso contribuir num tema que já passou?</summary><p>Sim. No questionário pode escolher qualquer tema que já tenha começado. Todas as contribuições são lidas até ao fim do roteiro.</p></details>
       <details><summary>Este é o site oficial do clube?</summary><p>Não. O Pensar Fluvial é um movimento independente de sócios. Para assuntos do clube, contacte a secretaria do Clube Fluvial Portuense.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- PARTICIPAR -->
-<section id="participar">
-  <div class="wrap part-grid">
-    <div class="lado">
-      <p class="kicker">Participar</p>
-      <h2>O Fluvial pensa-se em conjunto</h2>
-      <p class="lead">Dê a sua opinião em dois minutos ou junte-se ao movimento para ajudar a construir as propostas.</p>
-      <ul>
-        <li>As respostas definem as prioridades das sessões temáticas.</li>
-        <li>Os resultados são partilhados na sessão pública.</li>
-        <li>Os seus dados são usados apenas pelo movimento e pode pedir que sejam apagados.</li>
-      </ul>
-    </div>
-
-    <div class="caixa">
-      <div class="modos" role="tablist" aria-label="Forma de participar">
-        <button class="modo" role="tab" id="m-q" aria-controls="f-q" aria-selected="true">Dar opinião</button>
-        <button class="modo" role="tab" id="m-a" aria-controls="f-a" aria-selected="false" tabindex="-1">Juntar-me ao movimento</button>
-      </div>
-
-      <form id="f-q" role="tabpanel" aria-labelledby="m-q" novalidate>
-        <fieldset>
-          <legend>Qual é a sua ligação ao Fluvial?</legend>
-          <div class="chips">
-            <label><input type="checkbox" id="q-p1" name="perfil" value="Sócio"><span>Sócio</span></label>
-            <label><input type="checkbox" id="q-p2" name="perfil" value="Atleta"><span>Atleta</span></label>
-            <label><input type="checkbox" id="q-p3" name="perfil" value="Familiar de atleta"><span>Familiar de atleta</span></label>
-            <label><input type="checkbox" id="q-p4" name="perfil" value="Treinador ou colaborador"><span>Treinador ou colaborador</span></label>
-            <label><input type="checkbox" id="q-p5" name="perfil" value="Antigo atleta ou dirigente"><span>Antigo atleta ou dirigente</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Qual deve ser a principal prioridade do clube?</legend>
-          <div class="chips">
-            <label><input type="radio" id="q-r1" name="prioridade" value="Governação e transparência"><span>Governação e transparência</span></label>
-            <label><input type="radio" id="q-r2" name="prioridade" value="Resultados desportivos e formação"><span>Resultados e formação</span></label>
-            <label><input type="radio" id="q-r3" name="prioridade" value="Clube digital e moderno"><span>Clube digital</span></label>
-            <label><input type="radio" id="q-r4" name="prioridade" value="Contas equilibradas"><span>Contas equilibradas</span></label>
-            <label><input type="radio" id="q-r5" name="prioridade" value="Comunidade e ligação à cidade"><span>Comunidade e cidade</span></label>
-          </div>
-        </fieldset>
-        <div style="margin-bottom:16px">
-          <label class="t" for="q-tema">Tema da sua contribuição</label>
-          <select id="q-tema" name="tema"></select>
-        </div>
-        <div style="margin-bottom:16px">
-          <label class="t" for="q-perg" id="q-perg-l">Pergunta da quinzena</label>
-          <textarea id="q-perg" name="pergunta" maxlength="500" placeholder="A sua resposta"></textarea>
-          <div class="cont" data-for="q-perg">0 / 500</div>
-        </div>
-        <div style="margin-bottom:16px">
-          <label class="t" for="mudar">O que deve mudar?</label>
-          <textarea id="mudar" name="mudar" maxlength="500" placeholder="Uma ou duas ideias concretas"></textarea>
-          <div class="cont" data-for="mudar">0 / 500</div>
-        </div>
-        <div style="margin-bottom:18px">
-          <label class="t" for="permanecer">O que deve permanecer?</label>
-          <textarea id="permanecer" name="permanecer" maxlength="500" placeholder="O que não podemos perder"></textarea>
-          <div class="cont" data-for="permanecer">0 / 500</div>
-        </div>
-        <div class="duas">
-          <div><label class="t" for="q-nome">Nome <span class="op">(opcional)</span></label><input type="text" id="q-nome" name="nome" autocomplete="name"></div>
-          <div><label class="t" for="q-email">E-mail <span class="op">(opcional)</span></label><input type="email" id="q-email" name="email" autocomplete="email"></div>
-        </div>
-        <label class="consent"><input type="checkbox" id="q-consent" name="consent"> <span>Aceito que as minhas respostas sejam usadas apenas pelo movimento Pensar Fluvial para preparar a reflexão sobre o clube, de acordo com a <a href="privacidade.html">política de privacidade</a>.</span></label>
-        <p class="nota-priv">Se tem menos de 18 anos, responda sem indicar nome nem e-mail.</p>
-        <button class="btn btn-verde" type="submit">Enviar respostas</button>
-        <div class="msg" role="status" aria-live="polite"></div>
-      </form>
-
-      <form id="f-a" role="tabpanel" aria-labelledby="m-a" novalidate hidden>
-        <div class="duas">
-          <div><label class="t" for="a-nome">Nome</label><input type="text" id="a-nome" name="nome" autocomplete="name"></div>
-          <div><label class="t" for="a-email">E-mail</label><input type="email" id="a-email" name="email" autocomplete="email"></div>
-        </div>
-        <div style="margin-bottom:18px;max-width:260px">
-          <label class="t" for="a-socio">Número de sócio <span class="op">(se for sócio)</span></label>
-          <input type="text" id="a-socio" name="socio" inputmode="numeric" autocomplete="off">
-        </div>
-        <fieldset>
-          <legend>Qual é a sua ligação ao Fluvial?</legend>
-          <div class="chips">
-            <label><input type="checkbox" id="a-p1" name="perfil" value="Sócio"><span>Sócio</span></label>
-            <label><input type="checkbox" id="a-p2" name="perfil" value="Atleta"><span>Atleta</span></label>
-            <label><input type="checkbox" id="a-p3" name="perfil" value="Familiar de atleta"><span>Familiar de atleta</span></label>
-            <label><input type="checkbox" id="a-p4" name="perfil" value="Treinador ou colaborador"><span>Treinador ou colaborador</span></label>
-            <label><input type="checkbox" id="a-p5" name="perfil" value="Antigo atleta ou dirigente"><span>Antigo atleta ou dirigente</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Como gostaria de ajudar?</legend>
-          <div class="chips">
-            <label><input type="checkbox" id="a-h1" name="ajuda" value="Acompanhar as novidades"><span>Acompanhar as novidades</span></label>
-            <label><input type="checkbox" id="a-h2" name="ajuda" value="Participar nas sessões temáticas"><span>Participar nas sessões</span></label>
-            <label><input type="checkbox" id="a-h3" name="ajuda" value="Contribuir com ideias num tema"><span>Contribuir num tema</span></label>
-            <label><input type="checkbox" id="a-h4" name="ajuda" value="Partilhar uma história ou fotografias (Gerações Fluvial)"><span>Partilhar uma história</span></label>
-            <label><input type="checkbox" id="a-h5" name="ajuda" value="Receber os documentos de reflexão"><span>Receber os documentos</span></label>
-          </div>
-        </fieldset>
-        <div style="margin-bottom:18px">
-          <label class="t" for="a-msg">Mensagem <span class="op">(opcional)</span></label>
-          <textarea id="a-msg" name="mensagem" maxlength="500" placeholder="Em que tema gostaria de ajudar, ou a história que quer partilhar"></textarea>
-          <div class="cont" data-for="a-msg">0 / 500</div>
-        </div>
-        <label class="consent"><input type="checkbox" id="a-idade" name="idade"> <span>Tenho 18 anos ou mais. Os atletas mais novos participam através dos pais.</span></label>
-        <label class="consent"><input type="checkbox" id="a-consent" name="consent"> <span>Aceito que o movimento Pensar Fluvial use estes dados apenas para me contactar sobre o movimento, de acordo com a <a href="privacidade.html">política de privacidade</a>. Posso pedir a qualquer momento que sejam apagados.</span></label>
-        <label class="consent"><input type="checkbox" id="a-publicar" name="publicar"> <span><b>Opcional:</b> aceito que o meu nome apareça na lista pública «Quem se juntou».</span></label>
-        <button class="btn btn-verde" type="submit">Juntar-me ao movimento</button>
-        <div class="msg" role="status" aria-live="polite"></div>
-      </form>
     </div>
   </div>
 </section>
@@ -517,14 +409,146 @@
   </div>
 </section>
 </main>
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg-topo"><h2 id="dlg-t">Dar opinião</h2><button class="dlg-fechar" type="button">Fechar</button></div>
+  <div class="caixa">
+      <form id="f-q" novalidate>
+        <fieldset>
+          <legend>Qual é a sua ligação ao Fluvial?</legend>
+          <div class="chips">
+            <label><input type="checkbox" id="q-p1" name="perfil" value="Sócio"><span>Sócio</span></label>
+            <label><input type="checkbox" id="q-p2" name="perfil" value="Atleta"><span>Atleta</span></label>
+            <label><input type="checkbox" id="q-p3" name="perfil" value="Familiar de atleta"><span>Familiar de atleta</span></label>
+            <label><input type="checkbox" id="q-p4" name="perfil" value="Treinador ou colaborador"><span>Treinador ou colaborador</span></label>
+            <label><input type="checkbox" id="q-p5" name="perfil" value="Antigo atleta ou dirigente"><span>Antigo atleta ou dirigente</span></label>
+            <label><input type="checkbox" id="q-p6" name="perfil" value="Outra"><span>Outra ligação</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Qual deve ser a principal prioridade do clube?</legend>
+          <div class="chips">
+            <label><input type="radio" id="q-r1" name="prioridade" value="Governação e transparência"><span>Governação e transparência</span></label>
+            <label><input type="radio" id="q-r2" name="prioridade" value="Resultados desportivos e formação"><span>Resultados e formação</span></label>
+            <label><input type="radio" id="q-r3" name="prioridade" value="Clube digital e moderno"><span>Clube digital</span></label>
+            <label><input type="radio" id="q-r4" name="prioridade" value="Contas equilibradas"><span>Contas equilibradas</span></label>
+            <label><input type="radio" id="q-r5" name="prioridade" value="Comunidade e ligação à cidade"><span>Comunidade e cidade</span></label>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label class="t" for="q-tema">Sobre que tema da quinzena quer dar opinião?</label>
+          <select id="q-tema" name="tema"></select>
+        </div>
+        <div class="campo">
+          <label class="t" for="q-perg" id="q-perg-l">Pergunta da quinzena</label>
+          <textarea id="q-perg" name="pergunta" maxlength="500" placeholder="A sua resposta"></textarea>
+          <div class="cont" data-for="q-perg">0 / 500</div>
+        </div>
+        <div class="campo">
+          <label class="t" for="mudar">O que deve mudar?</label>
+          <textarea id="mudar" name="mudar" maxlength="500" placeholder="Uma ou duas ideias concretas"></textarea>
+          <div class="cont" data-for="mudar">0 / 500</div>
+        </div>
+        <div class="campo">
+          <label class="t" for="permanecer">O que deve permanecer?</label>
+          <textarea id="permanecer" name="permanecer" maxlength="500" placeholder="O que não podemos perder"></textarea>
+          <div class="cont" data-for="permanecer">0 / 500</div>
+        </div>
+        <div class="duas">
+          <div><label class="t" for="q-nome">Nome <span class="op">(opcional)</span></label><input type="text" id="q-nome" name="nome" autocomplete="name"></div>
+          <div><label class="t" for="q-email">E-mail <span class="op">(opcional)</span></label><input type="email" id="q-email" name="email" autocomplete="email"></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="q-consent" name="consent"> <span>Aceito que as minhas respostas sejam usadas apenas pelo movimento Pensar Fluvial para preparar a reflexão sobre o clube, de acordo com a <a href="privacidade.html">política de privacidade</a>.</span></label>
+        <p class="nota-priv">As respostas, sem identificar ninguém, podem ajudar a preparar as propostas do movimento, incluindo as de uma eventual candidatura.</p>
+        <p class="nota-priv">Se tem menos de 18 anos, responda sem indicar nome nem e-mail.</p>
+        <button class="btn btn-verde" type="submit">Enviar respostas</button>
+        <div class="msg" role="status" aria-live="polite"></div>
+      </form>
+
+      <form id="f-a" novalidate hidden>
+        <p class="nota-priv">A adesão é só para sócios do Clube Fluvial Portuense. Se não é sócio, a sua opinião conta na mesma: <a href="#participar" data-modo="questionario">dar opinião</a>.</p>
+        <div class="duas">
+          <div><label class="t" for="a-nome">Nome</label><input type="text" id="a-nome" name="nome" autocomplete="name"></div>
+          <div><label class="t" for="a-email">E-mail</label><input type="email" id="a-email" name="email" autocomplete="email"></div>
+        </div>
+        <div class="campo">
+          <label class="t" for="a-socio">Número de sócio</label>
+          <input type="text" id="a-socio" name="socio" inputmode="numeric" autocomplete="off">
+        </div>
+        <fieldset>
+          <legend>Além de sócio, é também… <span class="op">(opcional)</span></legend>
+          <div class="chips">
+            <label><input type="checkbox" id="a-p2" name="perfil" value="Atleta"><span>Atleta</span></label>
+            <label><input type="checkbox" id="a-p3" name="perfil" value="Familiar de atleta"><span>Familiar de atleta</span></label>
+            <label><input type="checkbox" id="a-p4" name="perfil" value="Treinador ou colaborador"><span>Treinador ou colaborador</span></label>
+            <label><input type="checkbox" id="a-p5" name="perfil" value="Antigo atleta ou dirigente"><span>Antigo atleta ou dirigente</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Como gostaria de ajudar?</legend>
+          <div class="chips">
+            <label><input type="checkbox" id="a-h1" name="ajuda" value="Acompanhar as novidades"><span>Acompanhar as novidades</span></label>
+            <label><input type="checkbox" id="a-h2" name="ajuda" value="Participar nas sessões temáticas"><span>Participar nas sessões</span></label>
+            <label><input type="checkbox" id="a-h3" name="ajuda" value="Contribuir com ideias num tema"><span>Contribuir num tema</span></label>
+            <label><input type="checkbox" id="a-h5" name="ajuda" value="Receber os documentos de reflexão"><span>Receber os documentos, quando saírem</span></label>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label class="t" for="a-msg">Mensagem <span class="op">(opcional)</span></label>
+          <textarea id="a-msg" name="mensagem" maxlength="500" placeholder="Em que tema gostaria de ajudar"></textarea>
+          <div class="cont" data-for="a-msg">0 / 500</div>
+        </div>
+        <label class="consent"><input type="checkbox" id="a-idade" name="idade"> <span>Tenho 18 anos ou mais. Os atletas mais novos participam através dos pais.</span></label>
+        <label class="consent"><input type="checkbox" id="a-consent" name="consent"> <span>Aceito que o movimento Pensar Fluvial use estes dados apenas para me contactar sobre o movimento, de acordo com a <a href="privacidade.html">política de privacidade</a>. Posso pedir a qualquer momento que sejam apagados.</span></label>
+        <label class="consent"><input type="checkbox" id="a-publicar" name="publicar"> <span><b>Opcional:</b> aceito que o meu nome e o meu número de sócio apareçam na lista pública «Quem se juntou».</span></label>
+        <label class="consent"><input type="checkbox" id="a-candidatura" name="candidatura"> <span><b>Opcional:</b> aceito receber também informação sobre uma eventual candidatura do movimento, ou de pessoas do movimento, aos órgãos sociais do Clube Fluvial Portuense.</span></label>
+        <button class="btn btn-verde" type="submit">Juntar-me ao movimento</button>
+        <div class="msg" role="status" aria-live="polite"></div>
+      </form>
+
+      <form id="f-h" novalidate hidden>
+        <p class="nota-priv">Conte-nos uma memória do Fluvial: uma prova, um treinador, uma equipa, um dia no rio. Lemos tudo, e nada é publicado sem a sua autorização e sem ser revisto pelo movimento.</p>
+        <div class="duas">
+          <div><label class="t" for="h-nome">Nome</label><input type="text" id="h-nome" name="nome" autocomplete="name"></div>
+          <div><label class="t" for="h-email">E-mail</label><input type="email" id="h-email" name="email" autocomplete="email"></div>
+        </div>
+        <div class="campo">
+          <label class="t" for="h-epoca">Ano ou época <span class="op">(opcional)</span></label>
+          <input type="text" id="h-epoca" name="epoca" placeholder="Por exemplo: 1985, ou anos 90" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label class="t" for="h-hist">A sua história</label>
+          <textarea id="h-hist" name="historia" maxlength="1500" class="alta" placeholder="O que aconteceu, quem estava, porque ficou na memória"></textarea>
+          <div class="cont" data-for="h-hist">0 / 1500</div>
+        </div>
+        <div class="campo">
+          <label class="t" for="h-fotos">Fotografias <span class="op">(opcional, até 3)</span></label>
+          <input type="file" id="h-fotos" accept="image/*" multiple>
+          <p class="nota-priv">Pode escolher fotografias normais do telemóvel, de qualquer tamanho. O site reduz o tamanho automaticamente antes de enviar.</p>
+          <ul class="fotos-l" id="h-lista" aria-live="polite"></ul>
+        </div>
+        <label class="consent"><input type="checkbox" id="h-idade" name="idade"> <span>Tenho 18 anos ou mais. Os atletas mais novos participam através dos pais.</span></label>
+        <label class="consent"><input type="checkbox" id="h-consent" name="consent"> <span>Aceito que o movimento Pensar Fluvial guarde esta história e use estes dados apenas para me contactar sobre ela, de acordo com a <a href="privacidade.html">política de privacidade</a>.</span></label>
+        <label class="consent"><input type="checkbox" id="h-direitos" name="direitos"> <span>Se enviar fotografias: são minhas ou tenho autorização para as partilhar, e as pessoas que aparecem concordam. Não envio fotografias de menores sem autorização dos pais.</span></label>
+        <label class="consent"><input type="checkbox" id="h-publicar" name="publicar"> <span><b>Opcional:</b> aceito que a história e as fotografias sejam publicadas pelo movimento, com o meu nome, depois de revistas.</span></label>
+        <button class="btn btn-verde" type="submit">Enviar a minha história</button>
+        <div class="msg" role="status" aria-live="polite"></div>
+      </form>
+  </div>
+</dialog>
+
+
+<div class="barra-tel" id="barra-tel"><a href="#participar" data-modo="questionario">Dar opinião</a><a href="#participar" data-modo="aderir">Juntar-me</a></div>
+<p class="recado" id="recado" role="status" hidden></p>
+
 
 <!-- RODAPÉ -->
 <footer>
+  <canvas class="agua" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="rod">
       <div>
         <p class="lema"><strong>Honrar a História.</strong> Construir o Futuro.</p>
-        <p>Pensar Fluvial é um movimento de sócios, atletas e famílias do Clube Fluvial Portuense, aberto a todos os que querem pensar o clube da próxima década.</p>
+        <p>Pensar Fluvial é um movimento de sócios do Clube Fluvial Portuense, aberto à opinião de todos os que querem pensar o clube da próxima década.</p>
         <div class="ctas">
           <a class="btn btn-ambar" href="#participar" data-modo="questionario">Dar opinião</a>
           <a class="btn btn-linha" href="#participar" data-modo="aderir">Juntar-me</a>
@@ -545,12 +569,14 @@
     </div>
     <div class="rodape-fim">
       <span>Movimento independente de sócios. Este não é o site oficial do Clube Fluvial Portuense.</span>
-      <span><a href="privacidade.html" style="color:inherit">Política de privacidade</a></span>
+      <span><a href="privacidade.html">Política de privacidade</a></span>
     </div>
+    <p class="creditos">Fotografias de ilustração, com licença livre (Unsplash). Não mostram o clube nem os seus atletas. Autores: Gentrit Sylejmani, Sean Robertson, Serena Repice Lentini, Eduardo Goody e Steve Matthews.</p>
   </div>
 </footer>
 
 <script src="conteudos.js"></script>
 <script src="site.js"></script>
+<script src="agua.js"></script>
 </body>
 </html>
