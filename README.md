@@ -10,8 +10,11 @@ O site de pensarfluvial.pt.
 | Manifesto, princípios, perguntas frequentes e restantes textos | `index.html` |
 | Política de privacidade | `privacidade.html` |
 | Fotografias | pasta `fotos` |
+| Imagem que aparece ao partilhar o link | `og.png` |
 | Cores, letras, espaços e disposição (design) | `estilos.css` |
 | Funcionamento (formulários, filtros, menus) | `site.js` |
+| Animação da água no topo | `agua.js` |
+| Letra do site | pasta `tipos` |
 
 O José trata sobretudo dos textos e o Elton do design. Assim raramente mexem no mesmo ficheiro. O ponto de contacto é o `index.html`, que tem textos e estrutura: avisem-se antes de lhe mexer.
 
@@ -44,6 +47,10 @@ Disponível sem custos quando o repositório é público.
 
 ## Regras de segurança
 
-- O repositório é visto por qualquer pessoa. Não guardar aqui palavras-passe, chaves secretas, contactos nem números de sócio.
-- Na lista de quem se juntou entram só pessoas que autorizaram a publicação do nome.
-- As respostas dos formulários ficam no Supabase, não aqui.
+- O repositório é visto por qualquer pessoa. Não guardar aqui palavras-passe, chaves secretas nem contactos.
+- Na lista de quem se juntou entram só o nome e o número de sócio de quem marcou a caixa de autorização no formulário. Nenhum outro dado.
+- As respostas dos formulários, as histórias e as fotografias enviadas ficam no Supabase, não aqui.
+
+## Fotografias
+
+As fotografias de ambiente (natação, remo, piscina, Porto) são da Unsplash, de utilização livre, e não mostram o clube. As dos fundadores foram cedidas pelos próprios.
