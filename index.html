@@ -90,7 +90,7 @@
       <div class="raia" aria-hidden="true"><i id="agora-barra"></i></div>
       <h2 id="agora-tema">Lançamento: ouvir o Fluvial</h2>
       <p id="agora-datas" class="datas">4 – 17 jan · sessão pública «Pensar Fluvial 2030»</p>
-      <div class="agora-acoes"><a href="#participar" data-modo="questionario" data-tema-atual>Responder</a><a class="cal" id="agora-cal" href="#roteiro" target="_blank" rel="noopener">Adicionar ao calendário</a></div>
+      <div class="agora-acoes"><a href="#participar" data-modo="questionario">Responder</a><a class="cal" id="agora-cal" href="#roteiro" target="_blank" rel="noopener">Adicionar ao calendário</a></div>
     </aside>
   </div>
 </section>
@@ -206,7 +206,7 @@
     </div>
 
     <div class="escolhas">
-      <a class="escolha e1" href="#participar" data-modo="questionario" data-tema-atual><b>Dar opinião</b><span>Aberto a todos. Dois minutos, e pode responder sem indicar o nome.</span></a>
+      <a class="escolha e1" href="#participar" data-modo="questionario"><b>Dar opinião</b><span>Aberto a todos. Dois minutos, e pode responder sem indicar o nome.</span></a>
       <a class="escolha e2" href="#participar" data-modo="aderir"><b>Juntar-me ao movimento</b><span>Só para sócios do clube: receber novidades e ajudar a construir as propostas.</span></a>
       <a class="escolha e3" href="#participar" data-modo="historia"><b>Partilhar a minha história</b><span>Memórias e fotografias do Fluvial, para as Gerações Fluvial.</span></a>
     </div>
@@ -386,7 +386,7 @@
       <details><summary>Preciso de ser sócio para participar?</summary><p>Para dar opinião, não: o questionário é aberto a todos, e nele indica a sua ligação ao clube. Para se juntar ao movimento, sim: a adesão é só para sócios do Clube Fluvial Portuense e pede o número de sócio.</p></details>
       <details><summary>Como funciona cada quinzena?</summary><p>Cada quinzena tem um tema, quatro publicações, uma pergunta aos sócios e uma conversa aberta. No fim, partilhamos um balanço do que ouvimos.</p></details>
       <details><summary>O que acontece às minhas respostas?</summary><p>São usadas apenas pelo movimento para preparar as propostas. Os resultados são partilhados de forma agregada, sem identificar ninguém. Pode pedir a qualquer momento que os seus dados sejam apagados.</p></details>
-      <details><summary>Posso contribuir num tema que já passou?</summary><p>Sim. No questionário pode escolher qualquer tema que já tenha começado. Todas as contribuições são lidas até ao fim do roteiro.</p></details>
+      <details><summary>Posso contribuir num tema que já passou?</summary><p>Sim. O formulário «Dar opinião» tem uma caixa para a sua opinião sobre qualquer assunto, incluindo os temas que já passaram. Todas as contribuições são lidas até ao fim do roteiro.</p></details>
       <details><summary>Este é o site oficial do clube?</summary><p>Não. O Pensar Fluvial é um movimento independente de sócios. Para assuntos do clube, contacte a secretaria do Clube Fluvial Portuense.</p></details>
     </div>
   </div>
@@ -435,23 +435,16 @@
           </div>
         </fieldset>
         <div class="campo">
-          <label class="t" for="q-tema">Sobre que tema da quinzena quer dar opinião?</label>
-          <select id="q-tema" name="tema"></select>
-        </div>
-        <div class="campo">
-          <label class="t" for="q-perg" id="q-perg-l">Pergunta da quinzena</label>
+          <p class="tema-q"><span>Tema desta quinzena</span><b id="q-tema-t"></b><span id="q-tema-d"></span></p>
+          <label class="t" for="q-perg"><span id="q-perg-l">Pergunta da quinzena</span> <span class="op">(opcional)</span></label>
           <textarea id="q-perg" name="pergunta" maxlength="500" placeholder="A sua resposta"></textarea>
           <div class="cont" data-for="q-perg">0 / 500</div>
         </div>
         <div class="campo">
-          <label class="t" for="mudar">O que deve mudar?</label>
-          <textarea id="mudar" name="mudar" maxlength="500" placeholder="Uma ou duas ideias concretas"></textarea>
-          <div class="cont" data-for="mudar">0 / 500</div>
-        </div>
-        <div class="campo">
-          <label class="t" for="permanecer">O que deve permanecer?</label>
-          <textarea id="permanecer" name="permanecer" maxlength="500" placeholder="O que não podemos perder"></textarea>
-          <div class="cont" data-for="permanecer">0 / 500</div>
+          <label class="t" for="q-opiniao">A sua opinião sobre o clube <span class="op">(opcional)</span></label>
+          <p class="ajuda" id="q-opiniao-a">Sobre qualquer assunto, mesmo fora do tema desta quinzena.</p>
+          <textarea id="q-opiniao" name="opiniao" maxlength="500" aria-describedby="q-opiniao-a" placeholder="O que gostaria de nos dizer"></textarea>
+          <div class="cont" data-for="q-opiniao">0 / 500</div>
         </div>
         <div class="duas">
           <div><label class="t" for="q-nome">Nome <span class="op">(opcional)</span></label><input type="text" id="q-nome" name="nome" autocomplete="name"></div>
@@ -460,7 +453,7 @@
         <label class="consent"><input type="checkbox" id="q-consent" name="consent"> <span>Aceito que as minhas respostas sejam usadas apenas pelo movimento Pensar Fluvial para preparar a reflexão sobre o clube, de acordo com a <a href="privacidade.html">política de privacidade</a>.</span></label>
         <p class="nota-priv">As respostas, sem identificar ninguém, podem ajudar a preparar as propostas do movimento, incluindo as de uma eventual candidatura.</p>
         <p class="nota-priv">Se tem menos de 18 anos, responda sem indicar nome nem e-mail.</p>
-        <button class="btn btn-verde" type="submit">Enviar respostas</button>
+        <button class="btn btn-verde" type="submit">Enviar opinião</button>
         <div class="msg" role="status" aria-live="polite"></div>
       </form>
 

@@ -7,7 +7,13 @@
   const CONFIG = { email: "info@pensarfluvial.pt", url: "https://pensarfluvial.pt/",
     supabase: { url: "https://aypqrtcbhozqjlojuicv.supabase.co", chave: "sb_publishable_SbIeiDgvsLXHqnvdIioJlw_xR2DIotm" } };
 
-  const HOJE = (() => { const d = window.__HOJE ? new Date(window.__HOJE + 'T12:00:00') : new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
+  // A data de hoje é a de Portugal continental, esteja o aparelho onde estiver.
+  const HOJE = (() => {
+    let iso = window.__HOJE;
+    if (!iso) { try { iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch { iso = ''; } }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+    const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  })();
   const dt = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
   const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
@@ -47,8 +53,6 @@
     document.getElementById('agora-cal').href = calLink(atual);
   }
 
-  // Um tema só aceita respostas depois de começar (o primeiro está aberto desde já)
-  const aberto = q => HOJE >= q.a || q === QZ[0];
   // Roteiro
   {
     const rot = document.getElementById('rot');
@@ -59,7 +63,7 @@
         <div class="topo"><span class="data">${curta(q.a)} – ${curta(q.b)}</span><span class="st">${st}</span></div>
         <h3>${esc(q.titulo)}</h3><p>${esc(q.resumo)}</p>
         <p class="pq">${esc(q.perg)}</p>
-        <div class="lk">${aberto(q) ? `<a href="#participar" data-modo="questionario" data-tema="${q.id}">Responder</a>` : `<span>Respostas a partir de ${curta(q.a)}</span>`}<a href="#publicacoes" data-ver="${q.id}">Publicações</a><a href="${calLink(q)}" target="_blank" rel="noopener">Adicionar ao calendário</a></div>
+        <div class="lk">${q === atual ? `<a href="#participar" data-modo="questionario">Responder</a>` : HOJE < q.a ? `<span>Respostas a partir de ${curta(q.a)}</span>` : ''}<a href="#publicacoes" data-ver="${q.id}">Publicações</a><a href="${calLink(q)}" target="_blank" rel="noopener">Adicionar ao calendário</a></div>
       </li>`;
     }).join('');
     document.getElementById('prog-txt').textContent = antes ? 'Começa a 4 de janeiro' : depois ? 'Roteiro concluído' : 'Quinzena ' + (idx + 1) + ' de ' + QZ.length;
@@ -219,26 +223,15 @@
   }
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.dlg-fechar')) dlg.close(); });
 
-  // Tema e pergunta da quinzena no questionário
-  const selTema = document.getElementById('q-tema');
-  const pergL = document.getElementById('q-perg-l');
-  selTema.innerHTML = QZ.map((q, i) => !aberto(q) ? '' : `<option value="${q.id}">${i + 1}. ${esc(q.titulo)}, ${curta(q.a)} a ${curta(q.b)}${q === atual && !antes && !depois ? ' (em discussão)' : ''}</option>`).join('');
-  const porId = id => QZ.find(q => q.id === id);
-  // No tema de lançamento a pergunta da quinzena é «o que deve mudar e o que deve permanecer», igual às duas perguntas fixas: esconde-se para não repetir.
-  function setTema(id){
-    selTema.value = id; pergL.textContent = porId(id).perg;
-    const rep = id === 'mov', cx = document.getElementById('q-perg');
-    pergL.parentElement.hidden = rep; if (rep) { cx.value = ''; cx.dispatchEvent(new Event('input', { bubbles: true })); }
-  }
-  selTema.addEventListener('change', () => setTema(selTema.value));
-  setTema(atual.id);
+  // Questionário: o tema é sempre o que está em vigor na data (antes do arranque, o primeiro).
+  document.getElementById('q-tema-t').textContent = atual.titulo;
+  document.getElementById('q-tema-d').textContent = curta(atual.a) + ' a ' + curta(atual.b);
+  document.getElementById('q-perg-l').textContent = atual.perg;
 
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-modo]');
     if (!a) return;
     e.preventDefault(); abrir(a.dataset.modo);
-    if (a.dataset.tema) setTema(a.dataset.tema);
-    else if (a.hasAttribute('data-tema-atual')) setTema(atual.id);
   });
 
   // Contadores
@@ -275,7 +268,7 @@
   const TABELAS = { 'questionário': 'respostas', 'adesão': 'rpc/aderir', 'história': 'historias' };
   const SB = CONFIG.supabase, cab = { apikey: SB.chave };
   function limpar(form, msg, msgOk){
-    msg.className = 'msg ok'; msg.textContent = msgOk; form.reset(); setTema(atual.id);
+    msg.className = 'msg ok'; msg.textContent = msgOk; form.reset();
     form.querySelectorAll('.cont').forEach(c => { c.textContent = '0 / ' + document.getElementById(c.dataset.for).maxLength; });
     msg.scrollIntoView({ block: 'nearest' });
   }
@@ -304,17 +297,17 @@
   document.getElementById('f-q').addEventListener('submit', e => {
     e.preventDefault();
     const f = e.target, fd = new FormData(f), msg = f.querySelector('.msg'), err = [];
-    const pr = fd.get('prioridade'), mu = (fd.get('mudar') || '').trim(), pe = (fd.get('permanecer') || '').trim(), pq = (fd.get('pergunta') || '').trim(), em = (fd.get('email') || '').trim();
+    const pr = fd.get('prioridade'), op = (fd.get('opiniao') || '').trim(), pq = (fd.get('pergunta') || '').trim(), em = (fd.get('email') || '').trim();
     if (!pr) err.push('escolha a principal prioridade');
-    if (!mu && !pe && !pq) err.push('responda a pelo menos uma pergunta aberta');
+    if (!op && !pq) err.push('escreva a resposta ao tema ou a sua opinião');
     if (em && !emailOk(em)) err.push('verifique o e-mail');
     if (!fd.get('consent')) err.push('aceite a utilização das respostas');
     if (err.length) { msg.className = 'msg erro'; msg.textContent = 'Falta pouco: ' + err.join('; ') + '.'; return; }
-    const tema = porId(fd.get('tema'));
-    const dados = { perfil: fd.getAll('perfil'), prioridade: pr, tema: tema.titulo, pergunta: tema.perg, resposta: pq, mudar: mu, permanecer: pe, nome: (fd.get('nome') || '').trim(), email: em };
+    // Na tabela «respostas»: «resposta» é a resposta à pergunta do tema; «mudar» guarda a opinião livre; «permanecer» deixou de ser usada.
+    const dados = { perfil: fd.getAll('perfil'), prioridade: pr, tema: atual.titulo, pergunta: atual.perg, resposta: pq, mudar: op, permanecer: '', nome: (fd.get('nome') || '').trim(), email: em };
     enviar(f, 'questionário', dados, [
       'Ligação: ' + (dados.perfil.join(', ') || 'não indicada'), 'Prioridade: ' + pr, '',
-      'Tema: ' + tema.titulo, tema.perg, pq || '-', '', 'O que deve mudar:', mu || '-', '', 'O que deve permanecer:', pe || '-',
+      'Tema: ' + atual.titulo, atual.perg, pq || '-', '', 'Opinião sobre o clube:', op || '-',
       '', 'Nome: ' + (dados.nome || '-'), 'E-mail: ' + (em || '-')
     ].join('\n'), 'Obrigado. A sua contribuição foi recebida e será lida pela comissão.');
   });
