@@ -381,7 +381,7 @@
     const so = (fd.get('socio') || '').replace(/\D/g, '').replace(/^0+/, '');
     if (!so || so.length > 7) err.push('indique um número de sócio válido');
     if (!fd.getAll('ajuda').length) err.push('escolha como gostaria de ajudar');
-    if (!fd.get('idade')) err.push('confirme que tem 18 anos ou mais');
+    if (!fd.get('idade')) err.push('confirme que tem 14 anos ou mais');
     if (!fd.get('consent')) err.push('aceite a utilização dos dados');
     if (err.length) { msg.className = 'msg erro'; msg.textContent = 'Falta pouco: ' + err.join('; ') + '.'; return; }
     const dados = { nome: no, email: em, socio: so, perfil: ['Sócio', ...fd.getAll('perfil')], ajuda: fd.getAll('ajuda'), publicar_nome: !!fd.get('publicar'), publicar_socio: !!fd.get('publicar'), info_candidatura: !!fd.get('candidatura'), mensagem: (fd.get('mensagem') || '').trim() };
