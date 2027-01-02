@@ -59,7 +59,7 @@ const TEMAS = { mov: "O movimento", gov: "Governação", des: "Desporto", fin: "
 const ROTEIRO = [
   { id: 'mov', ini: '2027-01-04', fim: '2027-01-17', titulo: 'Lançamento: ouvir o Fluvial', resumo: 'Manifesto, questionário e sessão pública «Pensar Fluvial 2030», na semana de 11 a 17 de janeiro.', perg: 'O que deve mudar e o que deve permanecer no Fluvial?' },
   { id: 'gov', ini: '2027-01-18', fim: '2027-01-31', titulo: 'Governação e transparência', resumo: 'Relatórios trimestrais, proximidade aos sócios e Provedor do Sócio.', perg: 'Que informação gostaria que o clube publicasse com regularidade?' },
-  { id: 'des', ini: '2027-02-01', fim: '2027-02-14', titulo: 'Natação e Remo', resumo: 'Metas desportivas, Academia Fluvial, treinadores e apoio aos atletas.', perg: 'O que faria do Fluvial o melhor clube para treinar e competir?' },
+  { id: 'des', ini: '2027-02-01', fim: '2027-02-14', titulo: 'Da Natação ao Remo', resumo: 'Metas desportivas, Academia Fluvial, treinadores e apoio aos atletas.', perg: 'O que faria do Fluvial o melhor clube para treinar e competir?' },
   { id: 'fin', ini: '2027-02-15', fim: '2027-02-28', titulo: 'Sustentabilidade financeira', resumo: 'Crescer primeiro com o que já temos: ocupar melhor as instalações, alargar a oferta e reforçar a área comercial.', perg: 'Que serviço gostaria que o Fluvial oferecesse nos horários livres da piscina?' },
   { id: 'dig', ini: '2027-03-01', fim: '2027-03-14', titulo: 'Clube moderno: digital e comunicação', resumo: 'App para famílias e sócios, um canal oficial por assunto, dados ao serviço dos treinadores.', perg: 'Que tarefa com o clube gostaria de tratar no telemóvel?' },
   { id: 'com', ini: '2027-03-15', fim: '2027-03-28', titulo: 'Comunidade e marca', resumo: 'Gerações Fluvial, ligação ao Porto e ao Douro, e o plano a 10 anos.', perg: 'Que momento ou pessoa do Fluvial merece ser recordado?' },
@@ -76,7 +76,7 @@ const PUBLICACOES = [
   ['2027-01-21', 'Transparência e participação', 'Contas à vista, sempre nas mesmas datas.', 'gov'],
   ['2027-01-25', 'Um provedor para sócios e famílias', 'Ouvidos e com resposta, em prazos conhecidos.', 'gov'],
   ['2027-01-28', 'Renovar sem romper', 'O texto de fundo do movimento.', 'mov', true],
-  ['2027-02-01', 'Natação e remo: a identidade do Fluvial', 'As modalidades que contam a história do clube.', 'des'],
+  ['2027-02-01', 'Da natação ao remo: a identidade do Fluvial', 'As modalidades que contam a história do clube.', 'des'],
   ['2027-02-04', 'Os clubes vencedores planeiam a longo prazo', 'Formação, percurso de talento e metas claras.', 'des'],
   ['2027-02-08', 'Academia Fluvial: um percurso para cada atleta', 'Da primeira braçada ao rendimento nacional.', 'des'],
   ['2027-02-11', 'Treinadores: o maior ativo do clube', 'Formação contínua e um centro de performance.', 'des'],
