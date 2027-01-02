@@ -22,7 +22,7 @@ const FUNDADORES = [
       ["Masters", "Master desde 2010. Campeão nacional."],
     ] },
   { nome: "António Portela" },
-  { nome: "Teresa Brandão", nomeCompleto: "Maria Teresa Brandão", papel: "Fundadora do Pensar Fluvial", foto: "fotos/teresa-brandao.webp",
+  { nome: "Teresa Brandão", nomeCompleto: "Maria Teresa Brandão", papel: "Fundadora do Pensar Fluvial", foto: "fotos/teresa-brandao-retrato.webp",
     profissional: { texto: "Percurso profissional completo no LinkedIn.", link: "https://www.linkedin.com/in/maria-teresa-brandão-5063232/" },
     desportivo: [
       ["Polo aquático", "Pioneira do polo aquático feminino em Portugal."],
