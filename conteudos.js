@@ -21,17 +21,17 @@ const FUNDADORES = [
       ["Polo aquático", "Em 1984, fundador da equipa de polo aquático. Seleção da AENP e estágio da seleção nacional."],
       ["Masters", "Master desde 2010. Campeão nacional."],
     ] },
-  { nome: "António Portela", foto: "fotos/antonio-portela-retrato.webp",
-    profissional: { texto: "Percurso profissional completo no LinkedIn.", link: "https://www.linkedin.com/in/antónio-portela-3bb8a43/" },
-    desportivo: [
-      ["Natação", "Atleta de natação de competição até 1997, tendo sido várias vezes campeão nacional, recordista nacional e internacional por Portugal."],
-      ["Masters", "Master desde 2022, tendo sido várias vezes campeão nacional e recordista nacional."],
-    ] },
   { nome: "Teresa Brandão", nomeCompleto: "Maria Teresa Brandão", papel: "Fundadora do Pensar Fluvial", foto: "fotos/teresa-brandao-retrato.webp",
     profissional: { texto: "Percurso profissional completo no LinkedIn.", link: "https://www.linkedin.com/in/maria-teresa-brandão-5063232/" },
     desportivo: [
       ["Polo aquático", "Pioneira do polo aquático feminino em Portugal."],
       ["Masters", "Desde 2008, campeã e recordista nacional em várias provas, em várias épocas."],
+    ] },
+  { nome: "António Portela", foto: "fotos/antonio-portela-retrato.webp",
+    profissional: { texto: "Percurso profissional completo no LinkedIn.", link: "https://www.linkedin.com/in/antónio-portela-3bb8a43/" },
+    desportivo: [
+      ["Natação", "Atleta de natação de competição até 1997, tendo sido várias vezes campeão nacional, recordista nacional e internacional por Portugal."],
+      ["Masters", "Master desde 2022, tendo sido várias vezes campeão nacional e recordista nacional."],
     ] },
   { nome: "Miguel Pires",
     profissional: { texto: "Empresário na área dos eventos e engenheiro de som há mais de 30 anos." },
@@ -47,8 +47,8 @@ const FUNDADORES = [
 const ADERENTES = [
   "José Cabral Vaz",
   "Pedro Santana",
-  "António Portela",
   "Teresa Brandão",
+  "António Portela",
   "Miguel Pires",
 ];
 
