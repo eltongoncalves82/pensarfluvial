@@ -3,7 +3,7 @@
 // As datas escrevem-se assim: ano-mês-dia ('2027-01-04').
 // Os restantes textos (manifesto, princípios, perguntas frequentes) estão no index.html.
 
-// FUNDADORES: sete pessoas. Preencha cada entrada; as que tiverem nome vazio aparecem como «a apresentar em breve».
+// FUNDADORES: cinco pessoas. Preencha cada entrada.
 // foto: caminho da imagem (ex.: "fotos/nome.jpg") ou vazio para mostrar as iniciais. Sem percurso, aparece «Percurso a apresentar em breve».
 // profissional: texto curto e/ou link (https://...). desportivo: lista de [modalidade, texto].
 const FUNDADORES = [
@@ -29,7 +29,6 @@ const FUNDADORES = [
       ["Masters", "Desde 2008, campeã e recordista nacional em várias provas, em várias épocas."],
     ] },
   { nome: "Miguel Pires" },
-  { nome: "" }, { nome: "" },
 ];
 
 // ADERENTES: só quem marcou a caixa de autorização no formulário. Escreva ["Nome", "1234"] (nome e número de sócio)
