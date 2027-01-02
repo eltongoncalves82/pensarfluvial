@@ -53,4 +53,4 @@ Disponível sem custos quando o repositório é público.
 
 ## Fotografias
 
-As fotografias de ambiente (natação, remo, piscina, Porto) são da Unsplash, de utilização livre, e não mostram o clube. As dos fundadores foram cedidas pelos próprios.
+As fotografias de ambiente (natação, remo, piscina, Porto) são da Unsplash, de utilização livre, e não mostram o clube. Na do barco de remo, a cor das pás foi alterada para verde e branco, as cores do Fluvial. As dos fundadores foram cedidas pelos próprios.
