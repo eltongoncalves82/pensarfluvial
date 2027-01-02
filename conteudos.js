@@ -21,7 +21,8 @@ const FUNDADORES = [
       ["Polo aquático", "Em 1984, fundador da equipa de polo aquático. Seleção da AENP e estágio da seleção nacional."],
       ["Masters", "Master desde 2010. Campeão nacional."],
     ] },
-  { nome: "António Portela", foto: "fotos/antonio-portela.webp",
+  { nome: "António Portela", foto: "fotos/antonio-portela-retrato.webp",
+    profissional: { texto: "Percurso profissional completo no LinkedIn.", link: "https://www.linkedin.com/in/antónio-portela-3bb8a43/" },
     desportivo: [
       ["Natação", "Atleta de natação de competição até 1997, tendo sido várias vezes campeão nacional, recordista nacional e internacional por Portugal."],
       ["Masters", "Master desde 2022, tendo sido várias vezes campeão nacional e recordista nacional."],
