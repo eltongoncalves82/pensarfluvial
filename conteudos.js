@@ -33,7 +33,7 @@ const FUNDADORES = [
       ["Natação", "Atleta de natação de competição até 1997, tendo sido várias vezes campeão nacional, recordista nacional e internacional por Portugal."],
       ["Masters", "Master desde 2022, tendo sido várias vezes campeão nacional e recordista nacional."],
     ] },
-  { nome: "Miguel Pires",
+  { nome: "Miguel Pires", foto: "fotos/miguel-pires.webp",
     profissional: { texto: "Empresário na área dos eventos e engenheiro de som há mais de 30 anos." },
     desportivo: [
       ["Natação", "Ingressou na natação em meados dos anos 80, tendo sido campeão nacional e integrado a seleção da Associação de Natação do Porto (ANP)."],
