@@ -333,5 +333,7 @@ input[type=file]{width:100%;padding:12px;background:var(--agua);font:inherit;fon
 /* descritor mais comprido: botões do topo numa só linha */
 .acoes .btn{white-space:nowrap}
 @media (min-width:1181px) and (max-width:1440px){.marca small{white-space:normal;max-width:15em;line-height:1.2}}
-.tema-q{display:grid;gap:2px;margin-bottom:16px;padding:14px 16px;background:var(--agua);border-left:4px solid var(--verde)}.tema-q span{font-size:15px}.tema-q b{font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.bloco-tema{padding:18px 16px 14px;background:var(--agua);border-left:4px solid var(--verde);margin-bottom:28px}.bloco-tema textarea{background:#fff}.bloco-tema textarea:focus{background-color:#fff}
+.tema-q{display:grid;gap:2px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #b9cbc5}.tema-q span{font-size:15px}.tema-q b{font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.bloco-livre{padding-top:24px;border-top:3px solid var(--tinta)}
 .ajuda{font-size:15px;margin:-4px 0 10px}
