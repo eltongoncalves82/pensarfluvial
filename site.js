@@ -224,7 +224,12 @@
   const pergL = document.getElementById('q-perg-l');
   selTema.innerHTML = QZ.map((q, i) => !aberto(q) ? '' : `<option value="${q.id}">${i + 1}. ${esc(q.titulo)}, ${curta(q.a)} a ${curta(q.b)}${q === atual && !antes && !depois ? ' (em discussão)' : ''}</option>`).join('');
   const porId = id => QZ.find(q => q.id === id);
-  function setTema(id){ selTema.value = id; pergL.textContent = porId(id).perg; }
+  // No tema de lançamento a pergunta da quinzena é «o que deve mudar e o que deve permanecer», igual às duas perguntas fixas: esconde-se para não repetir.
+  function setTema(id){
+    selTema.value = id; pergL.textContent = porId(id).perg;
+    const rep = id === 'mov', cx = document.getElementById('q-perg');
+    pergL.parentElement.hidden = rep; if (rep) { cx.value = ''; cx.dispatchEvent(new Event('input', { bubbles: true })); }
+  }
   selTema.addEventListener('change', () => setTema(selTema.value));
   setTema(atual.id);
 
