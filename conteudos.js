@@ -21,7 +21,11 @@ const FUNDADORES = [
       ["Polo aquático", "Em 1984, fundador da equipa de polo aquático. Seleção da AENP e estágio da seleção nacional."],
       ["Masters", "Master desde 2010. Campeão nacional."],
     ] },
-  { nome: "António Portela" },
+  { nome: "António Portela", foto: "fotos/antonio-portela.webp",
+    desportivo: [
+      ["Natação", "Atleta de natação de competição até 1997, tendo sido várias vezes campeão nacional, recordista nacional e internacional por Portugal."],
+      ["Masters", "Master desde 2022, tendo sido várias vezes campeão nacional e recordista nacional."],
+    ] },
   { nome: "Teresa Brandão", nomeCompleto: "Maria Teresa Brandão", papel: "Fundadora do Pensar Fluvial", foto: "fotos/teresa-brandao-retrato.webp",
     profissional: { texto: "Percurso profissional completo no LinkedIn.", link: "https://www.linkedin.com/in/maria-teresa-brandão-5063232/" },
     desportivo: [
