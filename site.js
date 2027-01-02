@@ -4,9 +4,7 @@
   // email: endereço do movimento (recebe respostas por e-mail e aparece no rodapé).
   // supabase: endereço do projeto e chave pública ("sb_publishable_..."), que só permite enviar respostas, nunca lê-las.
   //           NUNCA colocar aqui uma chave secreta ("sb_secret_..." ou "service_role"). Vazio = abre o e-mail com o texto preenchido.
-  // url: endereço usado nos botões de partilha. Enquanto pensarfluvial.pt não responder, fica o endereço vercel.app
-  //      (o mesmo vale para og:url e og:image no index.html). Quando o domínio estiver ativo, voltar a pôr https://pensarfluvial.pt/ nos três sítios.
-  const CONFIG = { email: "info@pensarfluvial.pt", url: "https://pensarfluvial.vercel.app/",
+  const CONFIG = { email: "info@pensarfluvial.pt", url: "https://pensarfluvial.pt/",
     supabase: { url: "https://aypqrtcbhozqjlojuicv.supabase.co", chave: "sb_publishable_SbIeiDgvsLXHqnvdIioJlw_xR2DIotm" } };
 
   const HOJE = (() => { const d = window.__HOJE ? new Date(window.__HOJE + 'T12:00:00') : new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
