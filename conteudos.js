@@ -33,7 +33,12 @@ const FUNDADORES = [
       ["Polo aquático", "Pioneira do polo aquático feminino em Portugal."],
       ["Masters", "Desde 2008, campeã e recordista nacional em várias provas, em várias épocas."],
     ] },
-  { nome: "Miguel Pires" },
+  { nome: "Miguel Pires",
+    profissional: { texto: "Empresário na área dos eventos e engenheiro de som há mais de 30 anos." },
+    desportivo: [
+      ["Natação", "Ingressou na natação em meados dos anos 80, tendo sido campeão nacional e integrado a seleção da Associação de Natação do Porto (ANP)."],
+      ["Masters", "Nadador masters desde 2015, representando o Clube Fluvial Portuense desde 2018. Várias vezes campeão nacional."],
+    ] },
 ];
 
 // ADERENTES: só quem marcou a caixa de autorização no formulário. Escreva ["Nome", "1234"] (nome e número de sócio)

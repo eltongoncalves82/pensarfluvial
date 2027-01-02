@@ -327,6 +327,8 @@ input[type=file]{width:100%;padding:12px;background:var(--agua);font:inherit;fon
 .pessoa:not(.vaga) span.foto{display:grid;place-items:center;background:var(--agua);color:var(--verde);font-size:38px;font-weight:750;font-stretch:112%;letter-spacing:-.02em}
 .pessoa .breve{margin-top:10px;font-size:16px}.pessoa .btn{margin-top:14px;align-self:start}
 .cv-corpo a{overflow-wrap:anywhere}
+.cv-topo span.foto{display:grid;place-items:center;background:var(--agua);color:var(--verde);font-size:30px;font-weight:750;font-stretch:112%;letter-spacing:-.02em}
+@media (max-width:860px){.cv-topo span.foto{font-size:22px}}
 @media (max-width:860px){.fund{grid-template-columns:minmax(0,1fr);gap:24px}.pessoa:not(.vaga){grid-template-columns:96px minmax(0,1fr);gap:0 16px}.pessoa:not(.vaga) .foto{max-width:none;margin-bottom:0;grid-row:1/5}.pessoa:not(.vaga) span.foto{font-size:28px}.fund .vaga{display:grid;grid-template-columns:96px 1fr;gap:0 16px;align-items:center}.fund .vaga .foto{grid-row:1/3;margin:0 auto}}
 /* descritor mais comprido: botões do topo numa só linha */
 .acoes .btn{white-space:nowrap}
