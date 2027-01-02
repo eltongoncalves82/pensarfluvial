@@ -50,6 +50,7 @@ Disponível sem custos quando o repositório é público.
 - O repositório é visto por qualquer pessoa. Não guardar aqui palavras-passe, chaves secretas nem contactos.
 - Na lista de quem se juntou entram só o nome e o número de sócio de quem marcou a caixa de autorização no formulário. Nenhum outro dado.
 - As respostas dos formulários, as histórias e as fotografias enviadas ficam no Supabase, não aqui.
+- Na tabela `respostas`, o formulário «Dar opinião» guarda a resposta à pergunta do tema em `resposta` e a opinião livre («A sua opinião sobre o clube») em `mudar`. A coluna `permanecer` deixou de ser usada a 2 de janeiro de 2027.
 
 ## Fotografias
 
